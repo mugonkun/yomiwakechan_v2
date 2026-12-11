@@ -7,9 +7,9 @@
     "note": "不具合報告の送り先（開発者の Discord・専用チャンネル・中継経由）"
   },
   "v": 1,
-  "version": "v2.25l",
-  "builtAt": "2026-11-11T13:32:34Z",
-  "sha256": "6b9abe2ae1ea579fa4635394353db69b215c5a73899c1bcda4c5999dd358eba1",
-  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.25l/yomiwakechan2-setup-v2.25l.exe",
-  "note": "起動時に自動で受信を始めるフィーダーが、前回の終了時に受信していたものだけになりました\nフィーダーが設定のやり直しを求めているとき（トークンの期限切れなど）、タイムラインに 1 行出るようになりました"
+  "version": "v2.26",
+  "builtAt": "2026-12-11T11:40:49Z",
+  "sha256": "c28e6ea92dde16f393d6c81b1ae749bdb55f170a91b1a869f9894567f05b32ec",
+  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.26/yomiwakechan2-setup-v2.26.exe",
+  "note": "音声認識を作り直し、翻訳タブと字幕タブを足しました（配信者の声を文字にして、英訳・字幕・わんコメへ出せます）\n音声認識と翻訳は実験的な機能です。動きや画面は今後の版で変わることがあります\nタブの並びを見直し、辞書を「辞書設定」タブにまとめました\n音声認識を長い時間（約 37 時間）動かし続けると本体が落ちる不具合を直しました"
 }
