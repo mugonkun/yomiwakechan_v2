@@ -7,9 +7,9 @@
     "note": "不具合報告の送り先（開発者の Discord・専用チャンネル・中継経由）"
   },
   "v": 1,
-  "version": "v2.26",
-  "builtAt": "2026-12-11T11:40:49Z",
-  "sha256": "c28e6ea92dde16f393d6c81b1ae749bdb55f170a91b1a869f9894567f05b32ec",
-  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.26/yomiwakechan2-setup-v2.26.exe",
-  "note": "音声認識を作り直し、翻訳タブと字幕タブを足しました（配信者の声を文字にして、英訳・字幕・わんコメへ出せます）\n音声認識と翻訳は実験的な機能です。動きや画面は今後の版で変わることがあります\nタブの並びを見直し、辞書を「辞書設定」タブにまとめました\n音声認識を長い時間（約 37 時間）動かし続けると本体が落ちる不具合を直しました"
+  "version": "v2.26a",
+  "builtAt": "2026-12-11T15:31:59Z",
+  "sha256": "8a8e6febdff052b5f0e36683b14f2d8ece5ce807807cd67824549340c0af865c",
+  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.26a/yomiwakechan2-setup-v2.26a.exe",
+  "note": "字幕のポートが「使用中」になって字幕が出なくなる事がある問題に手を入れました（Windows が番号を予約している場合があります）\n新しく字幕を使う時のポートの既定を 18180 に変えました。すでに使っている番号は変わりません\nポートを開けなかった時に、原因の見当と直し方を画面に出すようにしました\nv2.26 の内容（音声認識の作り直し・翻訳タブ・字幕タブ）も含みます。音声認識と翻訳は実験的な機能です"
 }
