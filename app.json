@@ -7,9 +7,9 @@
     "note": "不具合報告の送り先（開発者の Discord・専用チャンネル・中継経由）"
   },
   "v": 1,
-  "version": "v2.26a",
-  "builtAt": "2026-12-11T15:31:59Z",
-  "sha256": "8a8e6febdff052b5f0e36683b14f2d8ece5ce807807cd67824549340c0af865c",
-  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.26a/yomiwakechan2-setup-v2.26a.exe",
-  "note": "字幕のポートが「使用中」になって字幕が出なくなる事がある問題に手を入れました（Windows が番号を予約している場合があります）\n新しく字幕を使う時のポートの既定を 18180 に変えました。すでに使っている番号は変わりません\nポートを開けなかった時に、原因の見当と直し方を画面に出すようにしました\nv2.26 の内容（音声認識の作り直し・翻訳タブ・字幕タブ）も含みます。音声認識と翻訳は実験的な機能です"
+  "version": "v2.27",
+  "builtAt": "2026-12-14T07:00:44Z",
+  "sha256": "75292e70da95d2a82613acf59ba9ca3d0463be781ebeac383203d81fc52dba32",
+  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.27/yomiwakechan2-setup-v2.27.exe",
+  "note": "OBS のシーンを切り替える時に、画面を覆ってから開く演出を挟めるようになりました（新しいタブ「切替演出」）\n演出は 6 種類です。絵・色・文字・速さ・表示時間を変えたパターンを保存し、パッドごとに選べます\n「切替演出」タブで ✓ を入れない限り、これまでと何も変わりません\nv2.26・v2.26a の内容（音声認識の作り直し・翻訳タブ・字幕タブ・字幕のポートの手当て）も含みます。音声認識と翻訳は実験的な機能です"
 }
