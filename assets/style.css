@@ -387,3 +387,27 @@ th { background: var(--code-bg); }
   margin: 22px 0;
   font-size: .95rem;
 }
+
+/* ---------- v2.30 入口の組み直し（できることの主な 6 つ・畳んだ過去の更新・折り返し） ---------- */
+
+code { overflow-wrap: anywhere; }
+
+.feature-grid.feature-main { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.feature-grid.feature-main li { font-size: 1rem; padding: 18px 20px; border-color: var(--accent); }
+.feature-grid.feature-main li > b:first-child { font-size: 1.1rem; margin-bottom: 4px; }
+
+.entrances { overflow-wrap: anywhere; }
+
+details.history {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px 18px;
+  margin: 18px 0;
+  background: var(--bg-card);
+}
+details.history > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 10px 0;
+}
