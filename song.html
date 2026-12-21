@@ -9,13 +9,21 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><img src="assets/mascot.jpg" alt="" width="28" height="28">読み分けちゃん2</a>
+    <nav class="topnav" aria-label="ページの案内">
+      <a href="features.html">できること</a>
+      <a href="index.html#start">はじめ方</a>
+      <a href="streamer.html">ガイド</a>
+      <a href="song.html">お歌</a>
+      <a href="history.html">更新情報</a>
+      <a href="index.html#contact">困ったとき</a>
+    </nav>
+    <a class="topbar-dl" href="index.html#download">ダウンロード</a>
+  </div>
+</header>
 <div class="wrap">
-
-<nav class="site-head">
-  <a href="index.html">ホーム</a> ／
-  <a href="streamer.html">配信者向けガイド</a> ／
-  <a href="song.html">お歌ガイド</a>
-</nav>
 
 <header class="hero">
   <img class="mascot" src="assets/mascot.jpg" alt="読み分けちゃんのキャラクター" loading="lazy">
@@ -24,7 +32,7 @@
   <p class="tagline">コメントに音符を書くと、そのとおりに歌います。</p>
 </header>
 
-<p>このガイドは 2 部構成です。</p>
+<p>このガイドは 2 部構成です。<b>リスナーとしてコメントで歌わせるだけなら、インストールは要りません</b>＝<a href="#basic">後半の SONG 記法</a>だけ読めば OK です。</p>
 <ul>
   <li><b><a href="#setup">前半：セットアップ</a></b> — 本体を手元の PC で動かして、
     好きなだけ歌わせて遊べるようにするまで</li>
@@ -37,7 +45,7 @@
 
 <div class="warn">
   <span class="warn-title">🎤 お歌には VOICEVOX が必要です</span>
-  歌声には、無料の音声合成ソフト <b>VOICEVOX</b> の歌唱機能を使います。
+  歌声には、無料の読み上げソフト <b>VOICEVOX</b> の歌唱機能を使います。
   読み分けちゃん2 本体だけでは歌えないので、先に
   <a href="https://voicevox.hiroshiba.jp/">https://voicevox.hiroshiba.jp/</a>
   からインストールしてください（無料です）。
@@ -54,28 +62,27 @@
     <b>「詳細情報」→「実行」</b>で進めてください（<a href="index.html#smartscreen">この警告について</a>）。</small></li>
   <li><b>VOICEVOX を起動しておく</b><br>
     ふだんどおり VOICEVOX を起動して、そのまま置いておきます。</li>
-  <li><b>読み分けちゃん2 を起動する（スキャンは自動で走ります）</b><br>
-    デスクトップの「読み分けちゃん2」アイコンから起動すると、<b>「タイムライン」タブ</b>が開いて
-    音声エンジンのスキャンが自動で走ります。スキャンの小窓が閉じれば準備完了です
-    （「ステータス」タブの稼働状態が「<b>準備完了（受信を開始していません）</b>」になります）。
+  <li><b>読み分けちゃん2 を起動する（読み上げソフトの検出は自動で走ります）</b><br>
+    デスクトップの「読み分けちゃん2」アイコンから起動すると、<b>主画面（タイムライン）</b>が開いて
+    読み上げソフトの検出が自動で走ります。検出の進捗の小窓が閉じれば準備完了です
+    （「ステータス」の稼働状態が「<b>準備完了（受信を開始していません）</b>」になります）。
     歌わせて遊ぶだけなら、コメントの受信を始める必要はありません（[受信開始] は押さなくて OK）。<br>
     <small>※ 初回起動時は先に<b>初期設定ウィザード</b>が開きます。歌わせて遊ぶだけの場合は、
     用途をたずねる画面で<b>「歌を試したいだけ」</b>を選べば、配信まわりの設定は飛ばせます
-    （あとから設定タブでいつでも設定できます）。<br>
-    ※ 読み分けちゃん2 を先に起動してしまったときは、VOICEVOX を起動してからタイムラインタブの
-    <b>[再スキャン]</b> を押してください。</small></li>
-  <li><b>スキャン結果を確認</b><br>
-    <b>「ステータス」タブ</b>のエンジンスキャン結果に VOICEVOX が「<b>使用可能</b>」と
+    （あとから各ページでいつでも設定できます）。<br>
+    ※ 読み分けちゃん2 を先に起動してしまったときは、VOICEVOX を起動してから主画面の 2 段目の
+    <b>[ソフト再検出 ↻]</b> を押してください。</small></li>
+  <li><b>検出結果を確認</b><br>
+    <b>「ステータス」</b>の「読み上げソフトの検出結果」に VOICEVOX が「<b>使用可能</b>」と
     表示されたら準備完了です。</li>
-  <li><b>「歌声テスト」タブで歌わせてみる</b><br>
+  <li><b>「読み上げ ＞ 歌声テスト」で歌わせてみる</b><br>
     歌唱声を選んで、入力欄に記法を書いて<b>「歌う」</b>。ここは練習場なので、
     何度でも自由に試せます（コメント履歴や統計には残りません）。
     <figure>
-      <a href="screenshots/webinstruct/お歌の壁打ち1.jpg" target="_blank" rel="noopener"><img src="screenshots/webinstruct/お歌の壁打ち1.jpg" alt="歌声テストタブ。譜面の入力欄と「歌う」ボタン、歌エラーウィンドウの外観設定" loading="lazy"></a>
-      <figcaption>歌声テストタブ。書き間違いがあると、どこでつまずいたかをその場で教えてくれる
-      （画像は旧版の画面です。タブの名前と並びは現在の版と異なります）</figcaption>
+      <a href="screenshots/webinstruct/v230screenshots/song-test.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/song-test.png" alt="読み上げ ＞ 歌声テスト。歌唱声の選択、譜面の入力欄と「歌う」ボタン、歌エラーウィンドウの外観の設定" loading="lazy"></a>
+      <figcaption>「読み上げ ＞ 歌声テスト」。書き間違いがあると、どこでつまずいたかをその場で教えてくれる</figcaption>
     </figure>
-    <small>※ 歌声テストタブでは <code>[歌]</code> は不要で、記法だけを書きます。
+    <small>※ 歌声テストでは <code>[歌]</code> は不要で、記法だけを書きます。
     実際の配信のコメントでは <code>[歌]</code> は付けても付けなくても歌います（<a href="#live">後述</a>）。</small></li>
 </ol>
 
@@ -83,7 +90,7 @@
 <h2 id="basic">SONG 記法：基本</h2>
 
 <p>コメントに音符を並べると、そのとおりに歌います
-（先頭の <code>[歌]</code> は付けても付けなくても構いません。歌声テストタブでは記法だけ）。</p>
+（先頭の <code>[歌]</code> は付けても付けなくても構いません。歌声テストでは記法だけ）。</p>
 
 <pre><code>[歌]T180 Cかー Dえー Eるー</code></pre>
 
@@ -142,28 +149,28 @@
 <h2 id="live">実際の配信で歌わせるとき</h2>
 
 <div class="note">
-  <span class="note-title">🎵 <code>[歌]</code> は付けなくても歌います（v2.13）</span>
+  <span class="note-title">🎵 <code>[歌]</code> は付けなくても歌います</span>
   <p>歌の許可があるリスナーのコメントは、<b>歌だとみなせる書き方なら <code>[歌]</code> なしでそのまま歌になります</b>。
   <code>[歌]</code> を付けても従来どおり歌います。</p>
   <pre><code>○ [歌]T180 Cかー Dえー Eるー
 ○ T180 Cかー Dえー Eるー   ← これも歌になります</code></pre>
   <p>ただし、譜面として認識されないほど短い・崩れた書き方だとふつうのコメントとして読み上げられることがあります。
   <b>確実に歌わせたいときは <code>[歌]</code> を付けてください。</b><br>
-  <small>※ 配信者側の歌声タブにある「[歌]なしの歌コメントも歌う」をオフにすると、<code>[歌]</code> 付きのときだけ歌う
+  <small>※ 配信者側の「読み上げ ＞ 歌声」にある「[歌]なしの歌コメントも歌う」をオフにすると、<code>[歌]</code> 付きのときだけ歌う
   以前の動きに戻ります。</small></p>
 </div>
 
 <p>手元の歌声テストで作った譜面は、そのまま配信のコメントで使えます。
-譜面を書いて歌わせるには、配信者から<b>歌コマンドの許可</b>をもらっている必要があります（許可の出し方はリスナー設定タブ）。
-ただし配信者が「歌」タブの<b>歌フレーズ</b>に登録した語（例：「おつかれ」）は、許可がなくても、コメントにその語だけを書けば誰でも歌わせられます。</p>
+譜面を書いて歌わせるには、配信者から<b>歌コマンドの許可</b>をもらっている必要があります（許可の出し方は「読み上げ ＞ リスナー設定」）。
+ただし配信者が「読み上げ ＞ 歌声」の<b>歌フレーズ</b>に登録した語（例：「おつかれ」）は、許可がなくても、コメントにその語だけを書けば誰でも歌わせられます。</p>
 
 <!-- ============================================================ -->
 <h2 id="tips">お歌を使う前に、いくつか</h2>
 
 <ul>
   <li><b>長い譜面はコメントの文字数上限で途切れます。</b>配信では譜面を分けて送ってください。
-    <b>v2.25b からは、コメントの最後に <code>+</code>（半角）か <code>＋</code>（全角）を付けると、同じ人の次のコメント（最後に + が無いもの）とくっ付いて 1 本の歌として歌います</b>
-    （続けて + を付ければ 16 件まで。+ を付けたコメントはすぐには読まれず、次のコメントが来てから 1 件として読まれます。くっ付け待ちのまま受信が止まると消えます）。歌声テストタブには上限の心配はありません。</li>
+    <b>コメントの最後に <code>+</code>（半角）か <code>＋</code>（全角）を付けると、同じ人の次のコメント（最後に + が無いもの）とくっ付いて 1 本の歌として歌います</b>
+    （続けて + を付ければ 16 件まで。+ を付けたコメントはすぐには読まれず、次のコメントが来てから 1 件として読まれます。くっ付け待ちのまま受信が止まると消えます）。歌声テストには上限の心配はありません。</li>
   <li>音符の書き間違いがあると、どこでつまずいたかをその場でお知らせします。
     直して送り直してみてください。</li>
   <li>「こう書けたら嬉しい」という記法の提案も大歓迎です。この記法自体、
@@ -174,10 +181,12 @@
 
 <p class="soft"><small>上級者向け：Q は音価の分母（全音符基準）＝ MML の L と同流儀。</small></p>
 
-<footer class="site-foot">
-  <p><a href="index.html">← ホームへ戻る</a></p>
-  <p>読み分けちゃん2 v2.30</p>
+<footer class="site-foot site-foot-v4">
+  <p class="foot-links"><a href="index.html">入口</a> ／ <a href="features.html">できること</a> ／ <a href="streamer.html">ガイド</a> ／ <a href="song.html">お歌</a> ／ <a href="history.html">更新情報</a> ／ <a href="about.html">開発の背景</a></p>
+  <p>作者（本ソフトの権利者）：X アカウント <a href="https://x.com/mugonkun">@mugonkun</a> の所有者</p>
+  <p>公式配布ページ：<a href="https://github.com/mugonkun/yomiwakechan_v2">github.com/mugonkun/yomiwakechan_v2</a></p>
   <p>最新情報：X <a href="https://x.com/yomiwakechan">@yomiwakechan</a></p>
+  <p>読み分けちゃん2 v2.30</p>
 </footer>
 
 </div>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>すべての機能 — 読み分けちゃん2 v2.30</title>
+<meta name="description" content="読み分けちゃん2 v2.30 でできることの一覧（目的別）">
+<link rel="icon" href="assets/mascot.jpg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><img src="assets/mascot.jpg" alt="" width="28" height="28">読み分けちゃん2</a>
+    <nav class="topnav" aria-label="ページの案内">
+      <a href="features.html">できること</a>
+      <a href="index.html#start">はじめ方</a>
+      <a href="streamer.html">ガイド</a>
+      <a href="song.html">お歌</a>
+      <a href="history.html">更新情報</a>
+      <a href="index.html#contact">困ったとき</a>
+    </nav>
+    <a class="topbar-dl" href="index.html#download">ダウンロード</a>
+  </div>
+</header>
+<div class="wrap wide">
+
+<header class="page-head" id="features-all">
+  <h1>すべての機能</h1>
+  <p class="tagline">全部を使う必要はありません。使いたい物だけ選べます。</p>
+</header>
+
+<p class="legend"><span class="mk mk-g">🟢 最初から働く</span>入れただけで働きます　<span class="mk mk-y">🟡 少し設定する</span>✓を入れる・欄を埋める程度　<span class="mk mk-w">🔧 じっくり作る</span>文や条件・素材を自分で用意します　<span class="mk mk-need">📦 要る物</span>本体のほかに要るソフトや物</p>
+
+<p class="soft"><small>「場所」は v2.30 の画面の名前（入口 ＞ ページ）です。</small></p>
+
+<nav class="find-by-goal" aria-label="やりたい事から探す">
+  <b>やりたい事から探す</b>
+  <ul>
+    <li><a href="#g-busy">コメントの遅れを減らしたい</a></li>
+    <li><a href="#g-obs">自分の声と重ならないようにしたい</a></li>
+    <li><a href="#g-gifts">ギフトを見落としたくない</a></li>
+    <li><a href="#g-onecomme">わんコメ</a>・<a href="#f-a1">棒読みちゃん</a>を引き続き使いたい</li>
+    <li><a href="#f-e4">コラボ配信で使いたい</a></li>
+    <li><a href="#g-first">初めて読み上げを入れる</a></li>
+  </ul>
+</nav>
+
+<h2>まず使ってみる</h2>
+
+<details class="fgroup" id="g-first">
+<summary>初めて声を出す<span class="count">6 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/timeline-ready.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/timeline-ready.png" alt="受信前の主画面。一番上の帯に次に押すボタンと［声を試す］" width="1280" height="819" loading="lazy"></a>
+  <figcaption>受信前の主画面。一番上の帯に次に押すボタンと［声を試す］（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-a1"><b>11 種の読み上げソフトに対応</b><span class="eff">手持ちのソフトをそのまま使え、無料のソフトだけでも始められる。</span>VOICEVOX・COEIROINK・AivisSpeech・棒読みちゃん・Irodori-TTS（Server）・irodori-TTS-for-yomiwakechan・VOICEROID2・CeVIO AI・CeVIO CS7・VOICEPEAK・Windows 標準音声から声を選び、混ぜて使えます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：使うソフト（Windows 標準音声は不要）</span><span class="where">場所：環境設定 ＞ 読み上げソフト</span></span></li>
+  <li id="f-a2"><b>何も入れなくても音が出る</b><span class="eff">読み上げソフトを入れる前に、まず動くかを試せる。</span>Windows 標準の音声だけで最低限の読み上げが動きます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span></span></li>
+  <li id="f-a3"><b>起動時の自動検出と［ソフト再検出 ↻］</b><span class="eff">「声が出ない」の原因がソフト側か一目で分かり、配信中でも取り直せる。</span>起動すると使える読み上げソフトと話者数を自動で調べます。後から起動したソフトはボタン 1 つで探し直せます（OBS の接続は切りません）。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン／ステータス</span></span></li>
+  <li id="f-a4"><b>［声を試す］</b><span class="eff">配信前に音が出るかをすぐ確かめられる。</span>受信を始める前に、いまの声で試しの 1 文を読ませられます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-k1"><b>初期設定ウィザード</b><span class="eff">初めてでも迷わずに最初の受信まで進める。</span>初回起動で、使い方（配信で使う／歌を試すだけ）・配信サイトと方式・配信 ID・読み方・一括起動の対象を案内に沿って決めます。GPU を見て irodori 系の導入可否も案内します。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：（初回起動時）</span></span></li>
+  <li id="f-k2"><b>「次の一手」の案内</b><span class="eff">何から押せばいいか迷わない。</span>受信前は、いま押すべきボタンを主画面の一番上で案内します。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+</ul>
+</details>
+
+<details class="fgroup" id="g-connect">
+<summary>自分の配信につなぐ<span class="count">6 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/comment-sources.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/comment-sources.png" alt="配信準備 ＞ コメント受信先のページ" width="1280" height="819" loading="lazy"></a>
+  <figcaption>配信準備 ＞ コメント受信先のページ（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-e1"><b>8 つの配信サイトに対応</b><span class="eff">複数のサイトで配信する人も 1 本で済む。</span>ツイキャス・YouTube・ニコニコ生放送・Twitch・ふわっち・ミクチャ・Kick・ミラティブのコメント取得ツール 11 本を同梱。配信 ID か URL を入れるだけです。（※ Kick・ミラティブは利用規約で自動取得を制限しているサイトです＝<a href="history.html#whatsnew-v222-notice">注意書き</a>）<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：配信準備 ＞ コメント受信先</span></span></li>
+  <li id="f-e2"><b>ログインして読む方式</b><span class="eff">自分の枠の限定配信でも読み上げられる。</span>ツイキャス・YouTube はブラウザでログインして読む方式を選べ、YouTube はメンバー限定チャットも読めます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：各サイトのログイン</span><span class="where">場所：配信準備 ＞ コメント受信先</span></span></li>
+  <li id="f-e3"><b>複数サイトを同時に</b><span class="eff">同時配信でもコメントを 1 か所で読める。</span>チェックを入れたサイトを同時に受信し、サイトごとの数字（同接・コメント数・高評価・経過など）を主画面の席に並べます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：タイムライン／配信準備 ＞ コメント受信先</span></span></li>
+  <li id="f-e4"><b>コラボ相手の枠も読む（コラボ席）</b><span class="eff">コラボで両方の枠のリスナーに反応できる。</span>相手の配信枠を最大 10 席まで足して受信し、相手枠の人は別の人として読みます。相手枠の未登録者は「コラボ相手の○○さん」と読みます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：配信準備 ＞ コメント受信先</span></span></li>
+  <li id="f-e7"><b>ツイキャスのテロップ更新・コメント投稿</b><span class="eff">配信画面を切り替えずに告知を出せる。</span>公式 API の方式では、テロップの更新とコメント投稿が本体から出来ます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：ツイキャスのアクセストークン</span><span class="where">場所：タイムライン（席の行）</span></span></li>
+  <li id="f-k5"><b>［受信開始］でコメント取得も起動</b><span class="eff">ツールを 1 つずつ起動する手間がない。</span>［受信開始］を押すと、チェックしたサイトのコメント取得ツールを順に起こしてから受信します。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+</ul>
+</details>
+
+<details class="fgroup" id="g-prepare">
+<summary>毎回の配信準備を楽にする<span class="count">3 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/bulklaunch.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/bulklaunch.png" alt="配信準備 ＞ 一括起動設定のページ" width="1280" height="819" loading="lazy"></a>
+  <figcaption>配信準備 ＞ 一括起動設定のページ（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-k3"><b>一括起動</b><span class="eff">配信前の準備が 1 押しになる。</span>読み上げソフト・わんコメ・OBS Studio をボタン 1 つで順に起こし、進み具合を小窓で見せます（起動に時間のかかるソフトから順に）。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：起動したいアプリ</span><span class="where">場所：配信準備 ＞ 一括起動設定</span></span></li>
+  <li id="f-k4"><b>起動時にどこまで進めるか</b><span class="eff">アプリを開くだけで配信の準備が整う。</span>起動時に「検出だけ／一括起動と検出まで／受信開始まで」の 3 つから選べます。受信開始まで進める時は、前回の終了時に受信していたサイトだけを起こします。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：配信準備 ＞ 一括起動設定</span></span></li>
+  <li id="f-k9"><b>2 重起動の防止</b><span class="eff">設定が古い方で上書きされる事故を防ぐ。</span>うっかり 2 つ目を起動しても、先に動いている窓が前に出るだけです。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span></span></li>
+</ul>
+</details>
+
+<h2>普段の配信で使う</h2>
+
+<details class="fgroup" id="g-voices">
+<summary>常連さんの声と名前を決める<span class="count">9 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/listener.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/listener.png" alt="リスナー設定。来た事のある人の一覧から選び、声・敬称・優先度を決める" width="1280" height="819" loading="lazy"></a>
+  <figcaption>リスナー設定。来た事のある人の一覧から選び、声・敬称・優先度を決める（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-b1"><b>リスナーごとの声</b><span class="eff">声だけで誰のコメントか分かり、常連の声がそのまま配信の個性になる。</span>一人ひとりに読み上げソフト・声・調整値を割り当てます。キャラを替えても、キャラごとの調整値を覚えています。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：読み上げソフト（1 つあれば可）</span><span class="where">場所：読み上げ ＞ リスナー設定</span></span></li>
+  <li id="f-b2"><b>未登録の人の声</b><span class="eff">何も登録しなくても配信は回る。後から常連だけ足せばよい。</span>登録していない人は「未設定者」（声を決めていない人）の声でまとめて読みます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：読み上げ ＞ 特殊読み上げ</span></span></li>
+  <li id="f-b3"><b>名前と本文で声を分ける</b><span class="eff">名前を聞き取りやすくでき、お知らせとコメントが混ざらない。</span>「○○さん」の名前の部分は名前用の声、本文はその人の声で読みます。ほかに、お知らせ用・読み直し用などの場面ごとの声を持てます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：読み上げ ＞ 特殊読み上げ</span></span></li>
+  <li id="f-b4"><b>敬称と読みかた</b><span class="eff">読みにくい名前も、呼んでほしい呼び方で呼べる。</span>「〜さん」「〜ちゃん」などの前後の敬称と、名前の読みかたを人ごとに決めます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：読み上げ ＞ リスナー設定</span></span></li>
+  <li id="f-b5"><b>配信前に常連を登録（事前登録）</b><span class="eff">初回のコメントから、いつもの声で迎えられる。</span>サイトと名前だけで、まだ来ていない常連を先に登録できます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：読み上げ ＞ リスナー設定</span></span></li>
+  <li id="f-b6"><b>過去ログから登録</b><span class="eff">配信の合間に、よく来てくれる人から順に声を付けていける。</span>これまでに来たことのある人を一覧（最終日時・コメント数・有料累計などで絞り込み・並べ替え）から選んで登録できます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：読み上げ ＞ リスナー設定</span></span></li>
+  <li id="f-b7"><b>配信中にその場で登録</b><span class="eff">初見さんが常連になりそうな瞬間を逃さない。</span>コメント履歴の行を右クリックして、その人をすぐ登録できます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン（コメント履歴を開く）</span></span></li>
+  <li id="f-b8"><b>リスナーの受信記録</b><span class="eff">「この人いつから来てくれてる？」が配信中でも分かる。</span>人ごとに初めて来た日・コメント数・アイテム数・有料の累計を覚え、設定画面に 1 行で出します。配信者用のメモ欄もあります。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：読み上げ ＞ リスナー設定</span></span></li>
+  <li id="f-c14"><b>変えた設定がすぐ効く</b><span class="eff">配信を止めずに声を直せる。</span>声などの設定は、変えた次のコメントの読み上げから効きます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span></span></li>
+</ul>
+</details>
+
+<details class="fgroup" id="g-reading">
+<summary>読み方・速さ・音量を変える<span class="count">8 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/dictionary.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/dictionary.png" alt="読み上げ ＞ 読み上げ辞書のページ" width="1280" height="819" loading="lazy"></a>
+  <figcaption>読み上げ ＞ 読み上げ辞書のページ（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-a5"><b>読み上げを速くする工夫</b><span class="eff">コメントとコメントの間の待ちが短くなる。</span>読んだ名前の音声を取っておく「名前のキャッシュ」と、次のコメントの音声を裏で先に作る「先読み準備」。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：環境設定 ＞ 読み上げソフト／アプリ設定</span></span></li>
+  <li id="f-a6"><b>読み上げ辞書</b><span class="eff">固有名・身内ネタを正しく読ませられる。</span>読み間違えやすい言葉や配信内の言い回しを、決めた読みに置き換えます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：読み上げ ＞ 読み上げ辞書</span></span></li>
+  <li id="f-a7"><b>「wwwww」を丸める</b><span class="eff">草や連打で読み上げが長引かない。</span>同じ文字の過剰な連続を決めた回数（既定 3 回）までに丸めて読みます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：読み上げ ＞ 読み上げ辞書</span></span></li>
+  <li id="f-a8"><b>絵文字の固め打ちを短く</b><span class="eff">スタンプ連打で読み上げが詰まらない。</span>同じ絵文字の連打を「ないすふぁいと、3個」のように個数つきで読みます（そのまま読む／1 回だけ読む も選べる）。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：読み上げ ＞ 読み上げルール</span></span></li>
+  <li id="f-a9"><b>名前読み上げの省略</b><span class="eff">会話のテンポが落ちない。</span>同じ人が続けて書いたときは名前を省きます（秒数で区切る・人ごとに変える も可）。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：読み上げ ＞ 読み上げルール／リスナー設定</span></span></li>
+  <li id="f-a10"><b>英文・URL を別の声で</b><span class="eff">日本語の声が英字を 1 字ずつ読む聞きづらさが消える。</span>コメントの中の英文の部分だけを英語用の声、URL だけを URL 用の声で読みます。新しく入れた環境では Windows の英語音声に自動で合わせます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：読み上げ ＞ 特殊読み上げ</span></span></li>
+  <li id="f-a12"><b>マスター話速・マスター音量</b><span class="eff">混んできたら全体を速く、の調整が手元でできる。</span>全体の速さ（10〜200%）と音量を主画面でその場で変えられます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-a13"><b>音声の出力先を選ぶ</b><span class="eff">配信ソフトへの音の取り回しを自分の環境に合わせられる。</span>読み上げを鳴らす機器（スピーカー・仮想デバイス等）を選べます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：環境設定 ＞ アプリ設定</span></span></li>
+</ul>
+</details>
+
+<details class="fgroup" id="g-control">
+<summary>コメントを見る・読む・止める<span class="count">8 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/timeline-select.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/timeline-select.png" alt="選択モードの主画面。選んだコメントだけを読みます" width="1280" height="819" loading="lazy"></a>
+  <figcaption>選択モードの主画面。選んだコメントだけを読みます（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-c5"><b>標準モード／選択モード</b><span class="eff">大人数の枠では読む物を自分で選べる。</span>届いた順に全部読む「標準」と、選んだコメントだけを読む「選択」を切り替えます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-c4"><b>いま・次・既読が見えるタイムライン</b><span class="eff">「今どれを読んでいるか」で迷わない。</span>これから読むコメント・いま読んでいる 1 件・読み終えたコメントが流れる主画面。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-c6"><b>ダブルクリックで読む</b><span class="eff">読みたい 1 件を拾い上げられる。</span>コメントをダブルクリックすると、すぐに読む（既定）／順番に並べる／その人の声の設定を開く。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-c7"><b>一時停止と再開</b><span class="eff">電話・休憩・ゲームの山場で読み上げを止められる。</span>ボタンで 30 秒・180 秒ずつ足して一時停止、残り秒数が見えます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-c8"><b>［今の 1 件を止める］</b><span class="eff">長すぎる・場違いな読み上げをその場で切れる。</span>読んでいる 1 件の残り（長い効果音も）を打ち切って次へ進みます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-c11"><b>［受信停止］</b><span class="eff">配信の合間に受け取りだけ止められる。</span>コメントの受け取りだけを止め、読み上げ待ちの分は読み切ります。［受信開始］でそのまま戻れます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-e8"><b>受信する配信枠の欄を別ウィンドウへ</b><span class="eff">タイムラインを広く使える。</span>配信サイトの席の欄を別ウィンドウに出せます（最前面にも）。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-k8"><b>用事ごとの 8 つの入口</b><span class="eff">配信中に要る画面へすぐ戻れる。</span>画面を「配信準備・読み上げ・機能・連携・環境設定」など用事ごとの 8 つの入口にまとめ、タイムライン・パッド・ステータスは 1 押しで開きます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：（一番上の段）</span></span></li>
+</ul>
+</details>
+
+<details class="fgroup" id="g-busy">
+<summary>コメントが多いとき・荒らし対策<span class="count">6 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/reading-rules.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/reading-rules.png" alt="読み上げ ＞ 読み上げルールのページ" width="1280" height="819" loading="lazy"></a>
+  <figcaption>読み上げ ＞ 読み上げルールのページ（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-c1"><b>優先度と混雑スキップ</b><span class="eff">読み上げが何分も遅れて会話がずれる事態を防ぐ。</span>読み上げ待ちが決めた件数（既定 10 件）を超えると、超えた分を優先度（1〜10）の低いコメントから読み飛ばします（コメントは消えず、画面に残ります）。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：読み上げ ＞ 読み上げルール</span></span></li>
+  <li id="f-c2"><b>有料アイテムは自動の読み飛ばしから外す</b><span class="eff">混んでいても応援を読み落としにくい。</span>有料アイテムは、混雑時の自動の読み飛ばしから外れます（スキップ免除・既定 ON・切れます）。無料アイテムは対象です。有料・無料アイテムの優先度も決められます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：読み上げ ＞ 読み上げルール</span></span></li>
+  <li id="f-c3"><b>人ごとに「常に読む」「常にスキップ」</b><span class="eff">大事な人を確実に読み、荒らしは黙らせられる。</span>特定の人を混雑時も必ず読む／読まない に指定できます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：読み上げ ＞ リスナー設定</span></span></li>
+  <li id="f-c9"><b>［滞留コメント破棄］＝たまった分を飛ばして最新へ（コメントは画面に残ります）</b><span class="eff">大きく遅れたときに一気に追いつける。</span>溜まった分を、有料アイテムも含めて読み飛ばし、いちばん新しいコメントから読みます（コメントはタイムラインに残る）。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-c10"><b>待ちの警告</b><span class="eff">遅れに気づくのが早くなる。</span>次に読むコメントの待ちが決めた秒数（既定 60 秒）を超えると ⚠ を出します。滞留の件数も主画面に出ます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン／読み上げ ＞ 読み上げルール</span></span></li>
+  <li id="f-c12"><b>削除されたコメントは読まない</b><span class="eff">荒らしをモデレーターが消せば、読み上げからも消える。</span>配信サイト側で削除・タイムアウト・BAN されたコメントは、まだ読んでいなければ読まず、打ち消し線で示します。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：対応するコメント取得ツール</span><span class="where">場所：（自動）</span></span></li>
+</ul>
+</details>
+
+<details class="fgroup" id="g-gifts">
+<summary>ギフト・加入・フォローを確認する<span class="count">5 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/timeline-busy.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/timeline-busy.png" alt="主画面。右の列に有料アイテムが分けて出ます" width="1280" height="819" loading="lazy"></a>
+  <figcaption>主画面。右の列に有料アイテムが分けて出ます（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-d1"><b>アイテム・メンバーを別の列に</b><span class="eff">ギフトが流れていっても、右の列を見ればすぐ分かる。</span>タイムラインの右の列にアイテム・加入、左の列に VIP・メンバー・お知らせを分けて並べ、同じコメントを線で結びます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-d2"><b>ギフトの詳しい表示</b><span class="eff">誰が何をくれたかを正しく読み取れる。</span>ギフトの個数（×N）・話者の札（サブスクの月数・VIP 等）・匿名の印・YouTube のチャンネル独自絵文字（画像のまま）を出します。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：対応するコメント取得ツール</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-d3"><b>メンバーシップの把握</b><span class="eff">加入してくれた人を見落とさない。</span>会員バッジ・加入通知・メンバーシップギフトを受け取り、履歴にも残します。モデレーターも受信情報から自動で印が付きます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：対応するコメント取得ツール</span><span class="where">場所：タイムライン／コメント履歴</span></span></li>
+  <li id="f-d4"><b>有料累計と読み上げ統計</b><span class="eff">配信の振り返りと、混み具合の把握ができる。</span>読み上げ数・スキップ数・スキップ率・有料累計を、今回の起動ぶんと通算で出します。タイルに人ごとの通算金額を出すこともできます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：ステータス／環境設定 ＞ タイムライン設定</span></span></li>
+  <li id="f-d10"><b>出来事の通知</b><span class="eff">読まない出来事も画面で拾える。</span>来場・フォロー・レイド・ホスト・投票などをタイムラインに出し、種類ごとに「受け取る／読み上げる／わんコメへ送る」を選べます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：対応するコメント取得ツール</span><span class="where">場所：配信準備 ＞ コメント受信先</span></span></li>
+</ul>
+</details>
+
+<details class="fgroup" id="g-shout">
+<summary>あいさつやお礼を自動で言う<span class="count">6 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/shout.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/shout.png" alt="読み上げ ＞ シャウトのページ。反応する条件・読み上げる文・声を決めます" width="1280" height="819" loading="lazy"></a>
+  <figcaption>読み上げ ＞ シャウトのページ。反応する条件・読み上げる文・声を決めます（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-d5"><b>シャウト（自動のあいさつ・お礼）</b><span class="eff">「初見さんいらっしゃい」「ギフトありがとう」を自動で言える。</span>20 種の条件（語句・無料／有料アイテム・高額・初めての有料・加入・メンバーシップギフト・初見・久しぶり・枠で最初・○件ごと・累計金額の節目・配信者の発話 など）に当たると、決めた文を決めた声で読みます。<span class="meta"><span class="mk mk-w">🔧 じっくり作る</span><span class="where">場所：読み上げ ＞ シャウト</span></span></li>
+  <li id="f-d6"><b>シャウトの言葉の差し込み</b><span class="eff">「○○さん 100 コメ目ありがとう」のような文を手打ちせず作れる。</span>文の中に名前・アイテム名・金額・何個目・何日ぶり などをボタンで差し込めます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：読み上げ ＞ シャウト</span></span></li>
+  <li id="f-d7"><b>シャウトの 3 段と順位</b><span class="eff">挨拶とお礼が同時に来ても両方言える。</span>挨拶系・お礼系・その他長文系の 3 段に分け、段ごとに 1 件まで重ねて読みます。優先順位と、同順位のときの「固定順／ランダム」を選べます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：読み上げ ＞ シャウト</span></span></li>
+  <li id="f-d8"><b>シャウトに効果音</b><span class="eff">お礼に SE やジングルを付けて盛り上げられる。</span>効果音（wav・mp3 など）を、読み上げと同時／後／N 秒後に鳴らし、鳴らす長さ・音量も決められます。<span class="meta"><span class="mk mk-w">🔧 じっくり作る</span> <span class="mk mk-need">📦 要る物：音声ファイル</span><span class="where">場所：読み上げ ＞ シャウト</span></span></li>
+  <li id="f-d9"><b>シャウトの承認制</b><span class="eff">語句シャウトのいたずら連打を防げる。</span>許可した人以外のシャウトは承認待ちに入り、小窓で許可・却下してから読みます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：読み上げ ＞ シャウト／タイムライン</span></span></li>
+  <li id="f-i8"><b>言った言葉でシャウト（音声シャウト）</b><span class="eff">「ギフトありがとう」などを手を使わずに鳴らせる。</span>決めた言葉をマイクで言うと、定型文をシャウトの声で読みます（言葉そのものは読まない）。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：音声認識</span><span class="where">場所：読み上げ ＞ シャウト</span></span></li>
+</ul>
+</details>
+
+<h2>今の環境とつなぐ・もっと楽しむ</h2>
+
+<details class="fgroup" id="g-obs">
+<summary>OBS とつなぐ・声の重なりを減らす<span class="count">3 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/obs-link.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/obs-link.png" alt="機能・連携 ＞ OBS連携のページ" width="1280" height="819" loading="lazy"></a>
+  <figcaption>機能・連携 ＞ OBS連携のページ（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-f1"><b>話している間は読み上げを待つ（OBS 発話検出）</b><span class="eff">自分の声と読み上げがかぶらない。</span>OBS のマイクで自分が話している間は、次の読み上げを始めません（いま読んでいる 1 件は読み切る）。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：OBS Studio（WebSocket）</span><span class="where">場所：機能・連携 ＞ OBS連携</span></span></li>
+  <li id="f-f2"><b>OBS の設定は 1 か所</b><span class="eff">OBS まわりで迷う場所が 1 つになる。</span>発話検出・シーン切替・字幕・切替演出が共通の接続を使い、［接続を試す］でつながるかをその場で確かめられます。機能ごとの接続状態とシーンごとの設置状況も見られます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：OBS Studio</span><span class="where">場所：機能・連携 ＞ OBS連携</span></span></li>
+  <li id="f-f3"><b>［OBS ↻］</b><span class="eff">配信中に OBS を再起動しても読み上げを止めずに戻せる。</span>OBS だけをつなぎ直します（読み上げ・受信には触らない）。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：OBS Studio</span><span class="where">場所：タイムライン／機能・連携 ＞ OBS連携</span></span></li>
+</ul>
+</details>
+
+<details class="fgroup" id="g-overlay">
+<summary>コメントを配信画面に載せる<span class="count">3 件</span></summary>
+<ul class="flist">
+  <li id="f-f4"><b>タイムラインを配信画面に載せる</b><span class="eff">コメント表示ソフトを別に用意しなくてよい。</span>タイムラインの面を配信画面として OBS に取り込めます。向き・左右の列・2 タイムライン表示（未来と過去の 2 列）を切り替えられます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：OBS Studio</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-f5"><b>タイムラインの見た目</b><span class="eff">配信のデザインに合わせられる。</span>タイルの角・枠・間隔、部分ごとのフォント、色の 3 プリセット（白地・ダーク・ピンク）、壁紙の画像と減光を変えられます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：環境設定 ＞ タイムライン設定</span></span></li>
+  <li id="f-f6"><b>コメント履歴を配信画面に</b><span class="eff">読んだコメントの一覧を配信に出せる。</span>読み上げ履歴を別ウィンドウで表示し、罫線なし・背景色・文字色・フォントを変えてクロマキーで載せられます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：OBS Studio（ウィンドウキャプチャ）</span><span class="where">場所：タイムライン（コメント履歴を開く）</span></span></li>
+</ul>
+</details>
+
+<details class="fgroup" id="g-onecomme">
+<summary>わんコメと一緒に使う<span class="count">3 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/onecomme.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/onecomme.png" alt="機能・連携 ＞ わんコメ連携のページ" width="1280" height="819" loading="lazy"></a>
+  <figcaption>機能・連携 ＞ わんコメ連携のページ（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-g1"><b>読み上げに合わせてわんコメへ送る</b><span class="eff">わんコメのテンプレート・演出を捨てずに、読み上げだけ差し替えられる。読んでいるコメントがそのとき画面に出る。</span>読み上げを始めた瞬間に、そのコメントをわんコメの枠へ送ります。読み飛ばしたコメント（ギフト含む）も既定で送ります。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：わんコメ</span><span class="where">場所：機能・連携 ＞ わんコメ連携</span></span></li>
+  <li id="f-g2"><b>ギフトとバッジもそのまま</b><span class="eff">わんコメ側の見栄えが崩れない。</span>ギフトはアイテム画像・アイテム名・本文・ポイントの形で、会員バッジも付けて送ります。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：わんコメ</span><span class="where">場所：機能・連携 ＞ わんコメ連携</span></span></li>
+  <li id="f-g3"><b>送る種類を選べる</b><span class="eff">わんコメの画面に出す物を配信の色に合わせて絞れる。</span>AI の応答・お知らせ・加入通知・シャウト・受信開始／切断・配信者の発話（短い相づちは送らない）・コメントの日本語訳・発話の英訳 を✓で選べます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：わんコメ</span><span class="where">場所：機能・連携 ＞ わんコメ連携</span></span></li>
+</ul>
+</details>
+
+<details class="fgroup" id="g-song">
+<summary>歌や変わった声で遊ぶ<span class="count">8 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/song-test.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/song-test.png" alt="読み上げ ＞ 歌声テストのページ" width="1280" height="819" loading="lazy"></a>
+  <figcaption>読み上げ ＞ 歌声テストのページ（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-a11"><b>空耳モード</b><span class="eff">遊び声として 1 人に割り当てるだけで笑いが取れる。</span>英語の声（Windows の英語音声・CeVIO の英語キャスト）に日本語のコメントを当てると、英語風の空耳で読みます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：英語の声</span><span class="where">場所：（英語の声を割り当てると自動）</span></span></li>
+  <li id="f-b9"><b>感情・演技指示で声を作る（irodori-tts 系）</b><span class="eff">市販の声にない「その配信だけの声」を作れる。</span>話者を選ぶ代わりに、演技指示の自由文・参照音声・シードで声色を作ります。定型から選ぶ・シードを生成して試し読み もできます。<span class="meta"><span class="mk mk-w">🔧 じっくり作る</span> <span class="mk mk-need">📦 要る物：irodori-TTS-for-yomiwakechan（別途インストール）または Irodori-TTS-Server・GPU 推奨</span><span class="where">場所：読み上げ ＞ リスナー設定／特殊読み上げ</span></span></li>
+  <li id="f-c13"><b>コメントのつなぎ（末尾の ＋）</b><span class="eff">文字数制限で割れた長文や歌を 1 本で読める。</span>末尾に ＋ を付けたコメントは、同じ人の次のコメントとくっ付けて 1 件として読みます（16 件まで）。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：（常に有効）</span></span></li>
+  <li id="f-h1"><b>お歌（コメントで歌わせる）</b><span class="eff">リスナーが曲を作って持ち込む遊びが生まれる。</span>コメントに音符（SONG 記法）を書くと、そのとおりに歌います。許可した人のコメントは [歌] を付けなくても歌になります。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：VOICEVOX</span><span class="where">場所：読み上げ ＞ 歌声／リスナー設定（歌の許可）</span></span></li>
+  <li id="f-h2"><b>歌フレーズ</b><span class="eff">初見さんでも一緒に遊べる。</span>決めた語（例「おつかれ」）だけのコメントは、許可がなくても誰でも決めた節で歌わせられます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：VOICEVOX</span><span class="where">場所：読み上げ ＞ 歌声</span></span></li>
+  <li id="f-h3"><b>歌声テスト</b><span class="eff">配信前に練習でき、リスナーにも作り方を教えやすい。</span>書いた譜面をその場で歌わせ、書き間違いの場所を教えます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：VOICEVOX</span><span class="where">場所：読み上げ ＞ 歌声テスト</span></span></li>
+  <li id="f-h4"><b>歌エラーの表示窓</b><span class="eff">歌えなかった理由をリスナーに画面で返せる。</span>直近の歌の書き間違いを 1 行だけ出す窓を、配信画面用の色・フチ取りで出せます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：OBS Studio（取り込む場合）</span><span class="where">場所：読み上げ ＞ 歌声テスト</span></span></li>
+  <li id="f-h5"><b>声コマンド</b><span class="eff">リスナーが演技で遊べる。</span>許可した人は、コメントの先頭か末尾に &lt;泣き&gt; のようなタグを付けて、声を切り替えられます。<span class="meta"><span class="mk mk-w">🔧 じっくり作る</span><span class="where">場所：読み上げ ＞ 特殊読み上げ／リスナー設定</span></span></li>
+</ul>
+</details>
+
+<details class="fgroup" id="g-pad">
+<summary>効果音や画面切替をボタンひとつで<span class="count">5 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/pad.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/pad.png" alt="パッドのページ" width="1280" height="819" loading="lazy"></a>
+  <figcaption>パッドのページ（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-f7"><b>シーン切替の演出（切替演出）</b><span class="eff">場面転換がテレビ番組のように見える。</span>OBS のシーンを切り替える瞬間を、画面を覆ってから開く演出で隠します。最初から 6 パターン、絵・色・文字・速さ・表示時間を変えられ、［OBS で試す］で確かめられます。OBS 側のソースは本体が置きます。<span class="meta"><span class="mk mk-w">🔧 じっくり作る</span> <span class="mk mk-need">📦 要る物：OBS Studio・パッド</span><span class="where">場所：機能・連携 ＞ 切替演出</span></span></li>
+  <li id="f-h6"><b>パッド（押して鳴らすボタン盤）</b><span class="eff">手元の StreamDeck のように、配信の決まりごとを 1 押しにできる。</span>ボタンを押すと、効果音・録音した声・読み上げ・わんコメへの送出・OBS のシーン切替を実行します。すぐ鳴らす型と、読み上げの順番に並ぶ型を選べます。<span class="meta"><span class="mk mk-w">🔧 じっくり作る</span><span class="where">場所：パッド</span></span></li>
+  <li id="f-h7"><b>パッドの声は文を書くだけ</b><span class="eff">決まり文句の録音作業が要らない。</span>文と声を書けば、本体が裏で声を作って保存します（音は鳴らさない・配信画面にも出ない）。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：声を保存できる読み上げソフト（VOICEVOX・COEIROINK・AivisSpeech・irodori 系・VOICEPEAK・Windows 標準）</span><span class="where">場所：パッド</span></span></li>
+  <li id="f-h8"><b>配信画面からパッドを押す</b><span class="eff">配信画面だけ見ながら操作できる。</span>タイムラインの面の下寄りにパッドのボタンの帯を出し、そこから押せます。背景画像も付けられます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン（✓パッド）／パッド</span></span></li>
+  <li id="f-h9"><b>パッドで OBS のシーンを切り替える</b><span class="eff">「休憩中」「エンディング」への切替を声と一緒に 1 押しで。</span>押した瞬間・声の後・N 秒後に OBS のシーンを切り替え、切替演出を挟むこともできます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：OBS Studio</span><span class="where">場所：パッド／機能・連携 ＞ OBS連携</span></span></li>
+</ul>
+</details>
+
+<details class="fgroup" id="g-asr">
+<summary>自分の声を字幕にする・翻訳する<span class="count">7 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/caption.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/caption.png" alt="機能・連携 ＞ 字幕のページ" width="1280" height="819" loading="lazy"></a>
+  <figcaption>機能・連携 ＞ 字幕のページ（クリックで拡大）</figcaption>
+</figure>
+<p class="soft"><small>音声認識と翻訳は、まだ育てている途中の機能です。</small></p>
+<ul class="flist">
+  <li id="f-i1"><b>マイクの声を文字に（音声認識）</b><span class="eff">字幕・AI・英訳・音声シャウトの土台になる。</span>配信者の声を PC の中だけで文字にします（外部へ送らない・API キー不要）。聞き取りのモデルは 2 つから選びます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：マイク・初回にモデルのダウンロード（約 121MB または約 370MB）</span><span class="where">場所：機能・連携 ＞ 音声認識</span></span></li>
+  <li id="f-i2"><b>聞き違いを直す辞書</b><span class="eff">自分の名前や身内ネタが正しく文字になる。</span>聞き違えた言い方を正しい表記へ直し、よく言う固有名を優先して聞き取らせます。聞き取った文を見直して、選んだ範囲からそのまま登録できます。<span class="meta"><span class="mk mk-w">🔧 じっくり作る</span> <span class="mk mk-need">📦 要る物：音声認識</span><span class="where">場所：機能・連携 ＞ 音声認識・翻訳の辞書</span></span></li>
+  <li id="f-i3"><b>字幕を OBS に出す</b><span class="eff">聞こえにくい環境の視聴者にも話が伝わる。</span>自分の発話（と英訳）を OBS のブラウザソースに字幕として出します。今のシーンへのソースの配置も本体が行い、文字の大きさ・色・縁・背景・位置・表示時間を変えられます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：音声認識・OBS Studio</span><span class="where">場所：機能・連携 ＞ 字幕</span></span></li>
+  <li id="f-i4"><b>タイムラインの下端に字幕</b><span class="eff">OBS の字幕を使わなくても、話した内容が画面に残る。</span>話した言葉をタイムラインの下端に 1 行で出します。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：音声認識</span><span class="where">場所：タイムライン（✓字幕）</span></span></li>
+  <li id="f-i5"><b>発話を英語に訳す</b><span class="eff">海外の視聴者にも話が届く。</span>自分の発話を英訳し、字幕に出す・読み上げるを別々に選べます。訳し方は PC の中で訳す方法（既定）と、外部のサービス（Gemini・Claude・OpenAI など）から選べます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：音声認識・PC 内の翻訳モデル（約 600MB）または各サービスのキー</span><span class="where">場所：機能・連携 ＞ 翻訳</span></span></li>
+  <li id="f-i6"><b>用語集とゲームの説明</b><span class="eff">ゲーム実況の固有名が正しく訳される。</span>ゲームの言葉や話し言葉を決まった英語に訳させる一覧（同梱：話し言葉・スプラトゥーン3）と、状況の説明 1 行を添えられます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：翻訳</span><span class="where">場所：機能・連携 ＞ 音声認識・翻訳の辞書／翻訳</span></span></li>
+  <li id="f-i7"><b>声で切り替える合言葉</b><span class="eff">手を離せない場面でも切り替えられる。</span>呼びかけの後に決めた言葉を言うと、英訳や英訳の読み上げを止めたり始めたりできます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：音声認識・翻訳</span><span class="where">場所：機能・連携 ＞ 翻訳</span></span></li>
+</ul>
+</details>
+
+<details class="fgroup" id="g-ai">
+<summary>AI とおしゃべりする<span class="count">7 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/ai.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/ai.png" alt="機能・連携 ＞ AI連携のページ" width="1280" height="819" loading="lazy"></a>
+  <figcaption>機能・連携 ＞ AI連携のページ（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-j1"><b>コメントに AI が答える</b><span class="eff">リスナーとの掛け合いの相手が 1 人増える。</span>AI の呼び名（発火ワード（AI を呼ぶ言葉））で始まるコメントに AI が答え、その答えを読み上げます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：AI の接続先（PC の中で動く LLM を推奨）</span><span class="where">場所：機能・連携 ＞ AI連携</span></span></li>
+  <li id="f-j2"><b>声で AI を呼ぶ</b><span class="eff">配信者が手を止めずに AI と話せる。</span>マイクで呼びかけワードを言うと、その AI が答えます（書き言葉と話し言葉で呼び名を分けられる）。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：音声認識・AI の接続先</span><span class="where">場所：機能・連携 ＞ AI連携</span></span></li>
+  <li id="f-j3"><b>AI は何体でも・同時に</b><span class="eff">性格の違う AI を並べた配信ができる。</span>AI ごとに接続先・モデル・キャラ設定・声・アイコン（タイムラインの顔）を持ち、同時に動きます。テンプレートから 1 体ずつ足せます。<span class="meta"><span class="mk mk-w">🔧 じっくり作る</span> <span class="mk mk-need">📦 要る物：AI の接続先</span><span class="where">場所：機能・連携 ＞ AI連携</span></span></li>
+  <li id="f-j4"><b>リスナーごとの AI 許可</b><span class="eff">料金のかかる AI を荒らしに使われない。</span>人ごとに AI(低)・AI(高) の許可を出し、常連だけに高い方を開けられます。許可のない人の呼びかけはふつうのコメントとして読みます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：読み上げ ＞ リスナー設定</span></span></li>
+  <li id="f-j5"><b>PC の中の AI（ローカル LLM）にも、クラウドにも</b><span class="eff">費用と情報の出し方を自分で選べる。</span>LM Studio などのローカル LLM と、9 種の接続先（Gemini・Groq・OpenRouter・DeepSeek・OpenAI・Anthropic・xAI・ローカル・カスタム URL）に対応。ローカルなら外部へ送らず料金もかかりません。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：LM Studio 等、またはクラウドのキー</span><span class="where">場所：機能・連携 ＞ AI連携</span></span></li>
+  <li id="f-j6"><b>配信者から文字で話しかける</b><span class="eff">拾いたい話題を AI に振れる。</span>配信者が打った文を AI に質問として送る、または会話の流れ（文脈）としてだけ渡すことができます。コメント履歴の右クリックからもコメントを AI に送れます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：AI の接続先</span><span class="where">場所：機能・連携 ＞ AI連携／コメント履歴</span></span></li>
+  <li id="f-j7"><b>会話の自動整理と使用量の表示</b><span class="eff">長時間配信でも AI が詰まらず、使い過ぎに気づける。</span>会話が接続先の上限の 8 割に達すると、その AI の会話を空にして読み上げで知らせます。今回の配信・前回・累計の使用量（トークン）も出します。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：AI の接続先</span><span class="where">場所：機能・連携 ＞ AI連携</span></span></li>
+</ul>
+</details>
+
+<h2>更新・困ったとき</h2>
+
+<details class="fgroup" id="g-help">
+<summary>更新する・公式版を確かめる・困ったとき<span class="count">8 件</span></summary>
+<figure class="group-shot">
+  <a href="screenshots/webinstruct/v230screenshots/version.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/version.png" alt="ログ・更新・報告 ＞ バージョン情報のページ" width="1280" height="819" loading="lazy"></a>
+  <figcaption>ログ・更新・報告 ＞ バージョン情報のページ（クリックで拡大）</figcaption>
+</figure>
+<ul class="flist">
+  <li id="f-k6"><b>アプリ内から更新</b><span class="eff">配布ページを見に行かなくても最新にできる。</span>起動時に新しい版を確認して知らせ、本体もコメント取得ツールもアプリの中から更新できます（更新は手動）。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span> <span class="mk mk-need">📦 要る物：ネット接続</span><span class="where">場所：ログ・更新・報告 ＞ バージョン情報</span></span></li>
+  <li id="f-k7"><b>設定はそのまま引き継ぐ</b><span class="eff">更新のたびに登録し直さなくてよい。</span>更新しても、設定・リスナーごとの登録・辞書・歌フレーズ・記録はそのまま残ります。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span></span></li>
+  <li id="f-l1"><b>ステータス</b><span class="eff">何が起きているかを配信中に確かめられる。</span>稼働状態・滞留・混雑段階・読み上げソフトの検出結果と失敗理由・直近のログを 1 画面で見られます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：ステータス</span></span></li>
+  <li id="f-l2"><b>不具合の報告ファイル</b><span class="eff">説明が苦手でも、原因の調べやすい形で報告できる。</span>起きたことを書いてボタンを押すと、ログと環境をまとめた報告ファイルを作り、確認のうえ開発者へ送れます（自動では送らない・設定の中身や API キーは入らない）。配信の生ログも 2 つまで添えられます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：ログ・更新・報告 ＞ 不具合の報告</span></span></li>
+  <li id="f-l3"><b>ログ</b><span class="eff">困った時に何が起きたかを後から追える。</span>動作の記録を PC の中に残し、画面でも見られます（自動で外へ送らない）。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：ログ・更新・報告 ＞ ログ</span></span></li>
+  <li id="f-l4"><b>公式版の印</b><span class="eff">作者が作った公式版かを見る手がかりの 1 つ。</span>作者が公式版を作る時に付ける印を本体が自分で確かめた結果を、「来歴の署名：検証済み」としてバージョン情報に出します。安全を保証する物ではないので、入手は公式配布ページから。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：ログ・更新・報告 ＞ バージョン情報</span></span></li>
+  <li id="f-e5"><b>つながらない時に理由が出る</b><span class="eff">「静かだと思ったら受信が止まっていた」を防ぐ。</span>配信サイト側の障害・メンテナンス・トークン切れなどで受信できないと、その理由と復旧がタイムラインと席の行に出ます。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+  <li id="f-e6"><b>見ている配信を表示</b><span class="eff">テストで他人の枠を指したまま本番を始める取り違えに気づける。</span>受信を始めると、どのアカウントの配信を見ているかを出します。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span><span class="where">場所：タイムライン</span></span></li>
+</ul>
+</details>
+
+<footer class="site-foot site-foot-v4">
+  <p class="foot-links"><a href="index.html">入口</a> ／ <a href="features.html">できること</a> ／ <a href="streamer.html">ガイド</a> ／ <a href="song.html">お歌</a> ／ <a href="history.html">更新情報</a> ／ <a href="about.html">開発の背景</a></p>
+  <p>作者（本ソフトの権利者）：X アカウント <a href="https://x.com/mugonkun">@mugonkun</a> の所有者</p>
+  <p>公式配布ページ：<a href="https://github.com/mugonkun/yomiwakechan_v2">github.com/mugonkun/yomiwakechan_v2</a></p>
+  <p>最新情報：X <a href="https://x.com/yomiwakechan">@yomiwakechan</a></p>
+  <p>読み分けちゃん2 v2.30</p>
+</footer>
+
+</div>
+<script>
+/* 畳んだ中の id へ跳んだときは、畳みを開いてから跳ぶ（このページに無い id はそのページへ送る） */
+(function () {
+  var OTHER = {"beta": "index.html", "faq-undo": "index.html", "smartscreen": "index.html", "audience": "index.html", "copy-url": "index.html", "what": "index.html", "contact": "index.html", "author": "index.html", "defaults": "index.html", "features": "index.html", "news": "index.html", "download": "index.html", "scenes": "index.html", "start": "index.html", "coexist": "index.html", "play": "index.html", "faq": "index.html", "moving": "history.html", "whatsnew-v224-notice": "history.html", "whatsnew-v225c-notice": "history.html", "whatsnew-v222-notice": "history.html", "whatsnew-v221": "history.html", "whatsnew-v225g": "history.html", "whatsnew-v222": "history.html", "whatsnew-v223-notice": "history.html", "whatsnew-v224": "history.html", "whatsnew": "history.html", "whatsnew-v225c": "history.html", "updated": "history.html", "whatsnew-v225g-notice": "history.html", "whatsnew-v213": "history.html", "whatsnew-v221-notice": "history.html", "whatsnew-v214": "history.html", "check-after-update": "history.html", "whatsnew-v225": "history.html", "history": "history.html", "whatsnew-v230": "history.html", "all-tabs": "history.html", "whatsnew-v218a": "history.html", "whatsnew-v223": "history.html", "whatsnew-v225h-v227": "history.html", "whatsnew-v225-notice": "history.html", "background": "about.html", "thanks": "about.html"};
+  function openFor(hash) {
+    if (!hash || hash.length < 2) return false;
+    var id = decodeURIComponent(hash.slice(1)), el = document.getElementById(id);
+    if (!el) { if (OTHER[id]) location.href = OTHER[id] + '#' + id; return false; }
+    var opened = false;
+    for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) {
+      if (!d.open) { d.open = true; opened = true; }
+    }
+    return opened;
+  }
+  if (openFor(location.hash)) {
+    document.getElementById(decodeURIComponent(location.hash.slice(1))).scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+  window.addEventListener('hashchange', function () { openFor(location.hash); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (openFor(href)) {
+      /* 畳みを開いた時は一息で跳ぶ（滑らかに送ると、途中で写しが読み込まれて行き先がずれる） */
+      e.preventDefault();
+      history.pushState(null, '', href);
+      var el = document.getElementById(decodeURIComponent(href.slice(1)));
+      el.scrollIntoView({ behavior: 'instant', block: 'start' });
+      setTimeout(function () { el.scrollIntoView({ behavior: 'instant', block: 'start' }); }, 600);
+    }
+  });
+})();
+</script>
+</body>
+</html>
