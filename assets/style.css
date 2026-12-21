@@ -411,3 +411,14 @@ details.history > summary {
   color: var(--accent);
   padding: 10px 0;
 }
+
+/* ---------- 入口の 2 回目の直し（頭の安心材料・引っ越し先の表・初代の写しを小さく） ---------- */
+
+.hero-facts { font-size: .9rem; color: var(--text-soft); margin: 8px auto 0; max-width: 620px; }
+.more-link { text-align: right; font-weight: 700; margin: 4px 0 0; }
+
+.moving-table td, .moving-table th { overflow-wrap: anywhere; }
+.moving-table td:last-child { font-weight: 700; }
+@media (max-width: 520px) { .moving-table th, .moving-table td { padding: 6px 8px; font-size: .9rem; } }
+
+#background ~ figure img { max-width: min(100%, 520px); }
