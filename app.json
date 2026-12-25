@@ -7,9 +7,9 @@
     "note": "不具合報告の送り先（開発者の Discord・専用チャンネル・中継経由）"
   },
   "v": 1,
-  "version": "v2.38h",
-  "builtAt": "2026-12-24T15:54:19Z",
-  "sha256": "003ee7bf67a8d15f026c316c6985fc0636b8214e8405a52c00fa231ada6831f3",
-  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.38h/yomiwakechan2-setup-v2.38h.exe",
-  "note": "irodori-TTS-for-yomiwakechan（v2.1.0 以降）を休止させたり、GPU を切り替えたりした時に、「休止中です」「GPU を切り替えています」と、状態ごとの言葉が出るようになりました。\nその間のコメントは、すぐ（1〜2 秒で）代わりの声に移ります。使えるようになると、すぐ元の声に戻ります。\n休止中に［ソフトを一括起動して受信開始］や［ソフト再検出 ↻］を押しても、待たされなくなりました。"
+  "version": "v2.38i",
+  "builtAt": "2026-12-25T10:10:19Z",
+  "sha256": "23031954b2b2a4f5c87fdcadf5eb2418b43a75efbe439a1cbcce2ac62cbfa577",
+  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.38i/yomiwakechan2-setup-v2.38i.exe",
+  "note": "ゲームなどが GPU のメモリを使い、irodori-TTS-for-yomiwakechan（v2.1.4 以降）の読み上げが遅れた時に、黄色い帯で知らせるようになりました。\nその配信で 3 件目に遅れた時は、irodori-TTS-for-yomiwakechan を自動で休止させて、代わりの声で読みます。\n元の声に戻すには、［ソフトを一括起動して受信開始］を押します。"
 }
