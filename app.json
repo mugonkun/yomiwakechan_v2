@@ -7,9 +7,9 @@
     "note": "不具合報告の送り先（開発者の Discord・専用チャンネル・中継経由）"
   },
   "v": 1,
-  "version": "v2.38i",
-  "builtAt": "2026-12-25T10:10:19Z",
-  "sha256": "23031954b2b2a4f5c87fdcadf5eb2418b43a75efbe439a1cbcce2ac62cbfa577",
-  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.38i/yomiwakechan2-setup-v2.38i.exe",
-  "note": "ゲームなどが GPU のメモリを使い、irodori-TTS-for-yomiwakechan（v2.1.4 以降）の読み上げが遅れた時に、黄色い帯で知らせるようになりました。\nその配信で 3 件目に遅れた時は、irodori-TTS-for-yomiwakechan を自動で休止させて、代わりの声で読みます。\n元の声に戻すには、［ソフトを一括起動して受信開始］を押します。"
+  "version": "v2.38j",
+  "builtAt": "2026-12-25T21:28:02Z",
+  "sha256": "828b2bd2bd9178a952d0ffa804ed3c9c00a6996b329495e6820f9c5874ea391f",
+  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.38j/yomiwakechan2-setup-v2.38j.exe",
+  "note": "タイムラインの読み上げに、何から出たかの札（自動・パッド・AI・試し読み）が付くようになりました。\n札の付いた読み上げを右クリックすると、元になった設定をすぐに開けます。\nirodori-TTS-for-yomiwakechan を自動で休止させた後の、元の声に戻す動きなどを直しました。"
 }
