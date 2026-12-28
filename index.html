@@ -3,374 +3,737 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>読み分けちゃん2 — リスナーごとに声が変わる、コメント読み上げソフト（v2.30）</title>
-<meta name="description" content="配信のコメントを、リスナーごとに違う声で読み上げる Windows 用の無料ソフト「読み分けちゃん2」v2.30 の公式配布・案内ページ">
+<title>読み分けちゃん2</title>
+<meta name="description" content="VOICEVOXも、棒読みちゃんも。読み上げソフトをまたいで、一人ずつ声を決められる、Windows用のコメント読み上げアプリです。">
 <link rel="icon" href="assets/mascot.jpg">
-<link rel="stylesheet" href="assets/style.css">
 <script>
-/* 以前このページに在った節（更新内容・開発の背景・すべての機能）への直リンクを、移した先のページへ送る */
-(function () {
-  var MOVED = {"background": "about.html", "check-after-update": "history.html", "features-all": "features.html", "history": "history.html", "moving": "history.html", "thanks": "about.html", "whatsnew": "history.html", "whatsnew-v213": "history.html", "whatsnew-v214": "history.html", "whatsnew-v218a": "history.html", "whatsnew-v221": "history.html", "whatsnew-v221-notice": "history.html", "whatsnew-v222": "history.html", "whatsnew-v222-notice": "history.html", "whatsnew-v223": "history.html", "whatsnew-v223-notice": "history.html", "whatsnew-v224": "history.html", "whatsnew-v224-notice": "history.html", "whatsnew-v225": "history.html", "whatsnew-v225-notice": "history.html", "whatsnew-v225c": "history.html", "whatsnew-v225c-notice": "history.html", "whatsnew-v225g": "history.html", "whatsnew-v225g-notice": "history.html", "whatsnew-v225h-v227": "history.html", "whatsnew-v230": "history.html"};
-  var id = decodeURIComponent(location.hash.slice(1));
-  if (id && MOVED[id]) location.replace(MOVED[id] + '#' + id);
-})();
+/* 以前この頁に在った節への直リンクを、移した先へ送る */
+{
+  const base = '', id = location.hash.slice(1);
+  const to = /^whatsnew(-|$)/.test(id) || ['history', 'moving', 'check-after-update'].includes(id) ? 'history.html'
+    : ['background', 'thanks'].includes(id) ? 'about.html' : id === 'features-all' ? 'features.html' : '';
+  if (to) location.replace(base + to + '#' + id);
+  else {
+    const here = { defaults: 'start', play: 'more', audience: 'start', permit: 'download', 'copy-url': 'what' }[id];
+    if (here) location.replace('#' + here);
+  }
+}
 </script>
+<style>
+:root{
+  color-scheme:light dark;
+  /* 色は、キャラクターの絵から：つなぎ・髪・背の明かり・描線 */
+  --suit:#e2703f; --hair:#f3a5b0; --lamp:#ffd88f; --chalk:#fffdfb; --line:#1b1210;
+  --bg:light-dark(#fff,#191211); --ink:light-dark(#1b1210,#f7efec);
+  --soft:light-dark(#655752,#bcaaa4); --rule:light-dark(#dccfca,#443632);
+  --panel:light-dark(#f5efed,#261c1a); --link:light-dark(#a53d10,#ff9f73);
+  --gothic:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif;
+  --round:"Hiragino Maru Gothic ProN","UD Digi Kyokasho NP-B","UD Digi Kyokasho NP","UD Digi Kyokasho N-B","Noto Sans JP",sans-serif;
+  --mincho:"Hiragino Mincho ProN","Yu Mincho","BIZ UDPMincho","Noto Serif JP","Noto Serif CJK JP",serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--gothic);line-break:strict;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--link);text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3{word-break:auto-phrase;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(27px,3.7vw,48px);line-height:1.28;letter-spacing:-.01em}
+h3{font-size:clamp(20px,2.1vw,27px);line-height:1.45}
+h4{font-size:17px;line-height:1.6}
+.in{width:min(1240px,100% - max(36px,8vw));margin-inline:auto}
+.sec{padding-block:clamp(60px,8vw,112px)}
+.alt{background:var(--panel)}
+.lead{font-size:clamp(16px,1.35vw,19px);max-width:38em;margin-top:1em}
+.cap{font-size:14px;color:var(--soft);margin-top:12px;line-height:1.65}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:18px}
+.links a{font-weight:700;padding-block:6px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 24px;border:0;border-radius:6px;background:var(--line);color:#fff;font-weight:700;font-size:16px;line-height:1.4;text-decoration:none;white-space:nowrap}
+.go:hover{background:#43302b}
+.go.sub{background:none;color:var(--line);box-shadow:inset 0 0 0 2px var(--line)}
+.go.sub:hover{background:#1b121018}
+.ic{display:block;width:48px;height:48px;flex:none;border-radius:6px;object-fit:cover}
+
+/* 上の段 */
+.top{position:sticky;top:0;z-index:9;background:var(--suit);color:var(--line)}
+.top .in{display:flex;align-items:center;gap:0 26px;height:60px;position:relative}
+.top a{color:inherit;text-decoration:none;font-size:15px;white-space:nowrap;padding-block:8px}
+.top nav{display:flex;gap:24px;margin-left:auto}
+.top a:hover{text-decoration:underline}
+.top .nav-dl{display:none}
+.top .name{font-weight:800;font-size:18px}
+.top .dl{font-weight:700;background:var(--line);color:#fff;border-radius:6px;padding:6px 18px}
+.menu{display:none;margin-left:auto;min-height:40px;padding:4px 16px;border:2px solid var(--line);border-radius:6px;background:none;font-weight:700;font-size:15px}
+
+/* 頭：広い窓 1280x720 では 上の段60＋ここ355＋帯72x4 */
+.hero{background:var(--suit);color:var(--line)}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;position:relative}
+.say{padding:20px 0 12px}
+h1{font-size:clamp(34px,4.4vw,64px);line-height:1.2;letter-spacing:-.02em}
+.say .lead{margin-top:12px;font-size:clamp(16px,1.35vw,18px);line-height:1.6;font-weight:500}
+.fact{font-size:14px;line-height:22px;font-weight:700;margin-top:8px}
+.acts{display:flex;gap:12px;margin-top:14px}
+#hear{min-width:14em}
+/* 案内は 3 通りに替わる。いちばん長い文を見えない字で重ねて、場所を先に取る（切れない・帯が動かない） */
+.hint{display:grid;font-size:14px;line-height:22px;margin-top:10px;font-weight:500}
+.hint::before{content:"最初に来たゆずさんが、今度は初見さんを迎えてくれました。";visibility:hidden}
+.hint::before,.hint span{grid-area:1/1}
+.hint a{color:inherit;font-weight:700}
+.girl{background:url(assets/mascot-cut.webp) 50% 100%/contain no-repeat;margin-top:14px}
+.bands{border-top:4px solid var(--line)}
+.bands li{position:relative;background:var(--v)}
+.bands li::after{content:"";position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--line);transform-origin:0 0;transform:scaleX(var(--p,0));pointer-events:none}
+.bands button{display:block;width:100%;padding:0;border:0;background:none;color:var(--line);text-align:left}
+.bands button:hover{background:#1b12100f}
+.bands button:focus-visible{outline-offset:-5px}
+.bands .in{display:grid;grid-template-columns:24px 48px 6.5em minmax(0,1fr) auto;align-items:center;gap:16px;min-height:72px}
+.bands .ic{box-shadow:0 0 0 2px var(--line)}
+.mark{font-size:16px;line-height:1;text-align:center}
+.who{font-weight:700;font-size:16px;white-space:nowrap}
+.txt{font-size:clamp(17px,3.2vw,46px);line-height:1.3}
+.again{font-size:14px;font-weight:700;border:2px solid var(--line);border-radius:4px;padding:1px 10px;white-space:nowrap}
+.bands.playing li:not(.on){opacity:.6}
+.v-yuzu{--v:var(--lamp)} .v-haru{--v:var(--hair)} .v-komugi{--v:var(--chalk)}
+.v-yuzu .txt{font-weight:800} .v-haru .txt{font-family:var(--round);font-weight:700} .v-komugi .txt{font-family:var(--mincho);font-weight:600}
+.after{background:var(--line);color:#f7efec;padding-block:16px;font-size:14px;line-height:1.7}
+.copy{display:none;min-height:48px;width:100%;margin-top:12px;border:2px solid #f7efec;border-radius:6px;background:none;font-weight:700}
+.said:not(:empty){margin-top:8px;font-size:14px;overflow-wrap:anywhere}
+
+/* 対応サイト */
+.sites{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px clamp(32px,6vw,96px)}
+.sites ul{display:flex;flex-wrap:wrap;gap:6px 28px;font-weight:700;font-size:clamp(19px,2vw,26px);line-height:1.6}
+
+/* ソフトをまたぐ */
+.cast{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,96px);margin-top:clamp(32px,4vw,56px);align-items:start}
+.pair{display:grid;gap:8px;margin-top:14px}
+.pair li{display:grid;grid-template-columns:48px minmax(0,1fr) auto minmax(0,1.3fr);gap:14px;align-items:center;background:var(--v);color:var(--line);border-radius:6px;padding:10px 16px;font-weight:700;box-shadow:inset 0 0 0 1px #1b121030}
+.soft dt{font-size:15px;color:var(--soft);margin-top:18px}
+.soft dd{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:700;font-size:clamp(18px,1.9vw,24px);line-height:1.6;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.soft dd>span{display:inline-flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;background:var(--v);color:var(--line);border-radius:4px;padding:2px 10px 2px 2px;white-space:nowrap;box-shadow:inset 0 0 0 1px #1b121030}
+.tag .ic{width:28px;height:28px;border-radius:3px}
+.set{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px);align-items:center;margin-top:clamp(48px,6vw,80px)}
+.set p+p{margin-top:.8em}
+.wait-shot{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;border:2px dashed var(--soft);border-radius:6px;color:var(--soft);font-size:15px;padding:20px}
+.shot{display:block;overflow:hidden;border-radius:6px;box-shadow:0 0 0 1px var(--rule);background:#f3f4f6}
+.shot img{display:block;max-width:none}
+.fine{font-size:15px;color:var(--soft);margin-top:36px}
+.fine p+p{margin-top:.5em}
+
+/* 今の環境・情報の表 */
+.keep{margin-top:clamp(28px,4vw,48px)}
+.keep li{display:grid;grid-template-columns:11em repeat(2,minmax(0,1fr));gap:8px clamp(20px,4vw,56px);padding:20px 0;border-top:2px solid var(--ink)}
+.keep small{display:block;font-size:14px;color:var(--soft)}
+.note{margin-top:12px;padding:20px 24px;border-radius:6px;background:var(--lamp);color:var(--line)}
+.note p{margin-top:.5em}
+.note a{color:inherit}
+details{border-top:1px solid var(--rule)}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;padding:16px 0;font-size:17px}
+details>:not(summary){margin-bottom:16px;max-width:46em}
+.num{padding-left:1.5em;list-style:decimal}
+.faq{margin-top:40px}
+
+/* 配信中 */
+.tl{margin-top:clamp(28px,4vw,48px);background:var(--bg);border-radius:8px;box-shadow:0 0 0 1px var(--rule);padding:clamp(12px,1.8vw,26px);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,28px)}
+.alt .tl li{background:var(--panel)}
+.tl h4{margin-bottom:10px;font-size:15px}
+.tl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:9px 12px;border-radius:4px;margin-bottom:6px;font-size:15px;line-height:1.55}
+.tl b,.tl li span span{display:block}
+.tl .ic{width:44px;height:44px}
+.tl .past{color:var(--soft)}
+.tl .past .ic{opacity:.55}
+.alt .tl li.now{grid-template-columns:60px minmax(0,1fr);background:var(--v);color:var(--line);padding-block:14px;font-size:clamp(17px,1.6vw,21px);margin-bottom:12px}
+.tl .now .ic{width:60px;height:60px}
+.alt .tl li.state{display:block;background:none;font-size:13px;color:var(--soft);padding:0 12px;margin:8px 0 4px}
+.beats{margin-top:clamp(56px,7vw,96px);display:grid;gap:clamp(56px,7vw,96px)}
+.beat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,6vw,96px);align-items:center}
+.beat p{margin-top:.8em}
+.beat .cap{margin-top:12px}
+.beat .links{margin-top:14px}
+.quote{font-family:var(--round);font-weight:700;font-size:clamp(18px,1.7vw,22px);background:var(--hair);color:var(--line);border-radius:6px;padding:12px 18px}
+.lane{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:12px;font-size:14px;margin-top:10px}
+.lane div{position:relative;height:58px;background:var(--bg);border-radius:4px;box-shadow:inset 0 0 0 1px var(--rule)}
+.lane i{position:absolute;inset-block:8px;border-radius:3px;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;overflow:hidden;background:var(--v,var(--suit));color:var(--line);font-size:14px;box-shadow:inset 0 0 0 1px #1b121030}
+.lane .ic{width:28px;height:28px;border-radius:3px}
+.lane .wait{background:none;color:var(--ink);border:2px dashed var(--soft);box-shadow:none}
+.queue{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.queue li{aspect-ratio:3/4;display:grid;place-items:center;border-radius:4px;background:var(--lamp);color:var(--line);font-weight:800;font-size:clamp(15px,1.8vw,22px)}
+.queue .pay{background:var(--suit);font-size:clamp(13px,1vw,15px)}
+.queue .cut{background:none;color:var(--soft);box-shadow:inset 0 0 0 2px var(--rule);text-decoration:line-through}
+
+/* パッド */
+.padgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px);align-items:center}
+.padgrid p{margin-top:.9em}
+.screen{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#3a3a3a url(assets/fx-keybounce.webp) 50%/cover}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.screen.run video{visibility:visible}
+.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.pads button{aspect-ratio:1;border:0;border-radius:8px;padding:0;overflow:hidden;display:flex;align-items:end;background:#333 50%/cover}
+.pads span{width:100%;background:#1b1210e0;color:#fff;font-weight:700;font-size:clamp(12px,1.1vw,15px);line-height:1.4;padding:6px 8px;text-align:left}
+.pads button:hover span{background:var(--suit);color:var(--line)}
+.pads [aria-pressed=true]{box-shadow:0 0 0 4px var(--suit)}
+
+/* ほか・はじめ方 */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,56px);margin-top:clamp(28px,4vw,48px)}
+.three li{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;align-items:flex-start}
+.three p{margin-top:.7em;font-size:15px}
+.three .links{margin-top:auto;padding-top:12px}
+.all{margin-top:36px;font-size:18px;font-weight:700}
+.steps{counter-reset:s;margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px}
+.steps>li{counter-increment:s;font-size:15px}
+.steps>li::before{content:counter(s);display:block;font-weight:800;font-size:56px;line-height:1;color:var(--suit)}
+.steps h3{font-size:19px;margin:12px 0 6px}
+.steps p+p,.steps ul{margin-top:.7em}
+.steps ul{padding-left:1.2em;list-style:disc}
+
+/* ダウンロード */
+.get{background:var(--suit);color:var(--line);padding-top:clamp(60px,8vw,112px)}
+.get a:not(.go){color:inherit}
+.getgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,6vw,96px);align-items:end}
+.getgrid>div:first-child{padding-bottom:clamp(48px,6vw,80px)}
+.getgrid p{margin-top:.7em}
+.getgrid .girl{aspect-ratio:900/728;margin:0}
+.box{margin-top:26px;padding:clamp(20px,2.4vw,32px);background:var(--chalk);border-radius:8px}
+.box .go{margin-top:16px;min-height:56px;font-size:18px;white-space:normal}
+.box .ver{font-size:clamp(20px,2vw,25px);font-weight:800;margin:0}
+code{font:700 .95em Consolas,"BIZ UDGothic",monospace;overflow-wrap:anywhere}
+.small{font-size:14px}
+.alert{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,96px);align-items:center}
+.alert p,.alert ol{margin-top:.8em}
+.alert .num li{font-weight:700}
+.blue{background:#0b5cad;color:#fff;padding:clamp(20px,2.6vw,34px);border-radius:4px;display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.6}
+.blue b{font-size:clamp(17px,1.8vw,22px)}
+.blue p{margin:0}
+.blue mark{background:var(--lamp);color:var(--line);font-weight:700;padding:1px 10px;border-radius:4px;margin-left:8px}
+.blue .run{align-self:end}
+.blue .run span{border:2px solid #fff;padding:5px 26px}
+.old{margin-top:clamp(40px,5vw,64px);border-top:2px solid var(--ink);padding-top:22px}
+.old p{margin-top:.6em}
+
+/* 情報・条件・困った時 */
+.info li{grid-template-columns:14em minmax(0,1fr);border-top:1px solid var(--rule);padding:14px 0}
+.info .cols{font-size:14px;color:var(--soft);border:0;padding-bottom:4px}
+.ask{border:1px dashed var(--soft);border-radius:6px;padding:12px 16px;margin-top:16px;font-size:14px;line-height:1.7;color:var(--soft)}
+.ask b{display:block;font-size:13px}
+.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,96px);margin-top:clamp(48px,6vw,80px)}
+.half p{margin-top:.8em}
+.trouble{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(28px,4vw,56px);margin-top:20px}
+.trouble li{border-top:2px solid var(--ink);padding-top:14px;font-size:15px}
+.trouble h4{margin-bottom:4px}
+.block{margin-top:clamp(48px,6vw,80px)}
+.block>p{margin-top:.9em;max-width:46em}
+footer{background:var(--line);color:#e9dcd7;font-size:15px;padding-block:44px 56px}
+footer a{color:inherit}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 26px;margin:14px 0 20px}
+footer nav a{padding-block:6px}
+footer .copy{display:inline-block;width:auto;padding:6px 20px}
+
+@media(max-width:1000px){
+  .top .in{height:52px}
+  .menu{display:block}
+  .top .dl{order:2}
+  .top nav{display:none;position:absolute;top:100%;left:calc(50% - 50vw);width:100vw;margin:0;padding:12px max(18px,4vw) 18px;background:var(--suit);border-bottom:4px solid var(--line);grid-template-columns:1fr 1fr;gap:4px 20px}
+  .top nav.open{display:grid}
+  .cast,.set,.beat,.alert,.getgrid,.padgrid,.sites{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .half,.three,.trouble{grid-template-columns:minmax(0,1fr)}
+  .getgrid>div:first-child{padding-bottom:0}
+  .get .girl{width:100%;max-width:360px;margin-inline:auto}
+  .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tl>div:first-child{grid-column:1/-1}
+}
+/* 狭い窓 390x660：上の段52＋見出しと文と釦 約300＋帯64x4 */
+@media(max-width:680px){
+  .top .dl{display:none}
+  .top .nav-dl{display:block;font-weight:800}
+  .stage{display:block}
+  .say{padding:12px 0 8px}
+  h1{font-size:min(8.7vw,52px)}
+  .say .lead{margin-top:8px;font-size:15px;line-height:1.55}
+  .fact{margin-top:4px;font-size:13px}
+  .acts{margin-top:8px;padding-right:126px}
+  #hear{min-width:0;width:100%;padding-inline:8px;font-size:15px}
+  .acts .sub{display:none}
+  .hint{line-height:19px;font-size:13px;margin-top:6px;padding-right:126px}
+  .hero .girl{position:absolute;right:0;bottom:0;width:118px;height:96px;margin:0}
+  .bands .in{grid-template-columns:40px minmax(0,1fr) auto 18px;gap:0 10px;min-height:64px;padding-block:6px}
+  .bands .ic{width:40px;height:40px;grid-column:1;grid-row:1/3}
+  .bands .who{grid-column:2;grid-row:1;font-size:13px;line-height:20px;align-self:end}
+  .bands .txt{grid-column:2/4;grid-row:2;font-size:min(4.25vw,26px);align-self:start}
+  .bands .again{grid-column:3;grid-row:1;font-size:12px;line-height:16px;padding:0 7px}
+  .bands .mark{grid-column:4;grid-row:1/3}
+  .copy{display:block}
+  .soft .tag{display:none}
+  .queue{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .lane{grid-template-columns:minmax(0,1fr);gap:4px}
+  .lane i{font-size:13px;gap:5px}
+  .lane .ic{width:24px;height:24px}
+  .pads{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pads button{aspect-ratio:16/9}
+  .keep li,.info li{grid-template-columns:minmax(0,1fr)}
+  .info .cols{display:none}
+  .pair li{gap:10px;padding-inline:12px;font-size:15px}
+}
+@media(max-width:480px){.steps,.tl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="index.html"><img src="assets/mascot.jpg" alt="" width="28" height="28">読み分けちゃん2</a>
-    <nav class="topnav" aria-label="ページの案内">
-      <a href="features.html">できること</a>
-      <a href="index.html#start">はじめ方</a>
-      <a href="streamer.html">ガイド</a>
-      <a href="song.html">お歌</a>
-      <a href="history.html">更新情報</a>
-      <a href="index.html#contact">困ったとき</a>
-    </nav>
-    <a class="topbar-dl" href="index.html#download">ダウンロード</a>
-  </div>
-</header>
-<div class="wrap wide">
+<header class="top"><div class="in">
+  <a class="name" href="#top">読み分けちゃん2</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
+  <nav id="nav" aria-label="ページの案内"><a href="features.html">できること</a><a href="#start">はじめ方</a><a href="streamer.html">配信者ガイド</a><a href="song.html">歌の書き方</a><a href="history.html">更新情報</a><a class="nav-dl" href="#download">ダウンロード</a></nav>
+  <a class="dl" href="#download">ダウンロード</a>
+</div></header>
 
-<section class="hero2" aria-label="読み分けちゃん2 の紹介">
-  <div class="hero2-text">
-    <p class="eyebrow">リスナーごとに声が変わる、コメント読み上げソフト</p>
-    <div class="hero2-name">
-      <img class="mascot-sm" src="assets/mascot.jpg" alt="読み分けちゃんのキャラクター。オレンジのつなぎとヘルメット、うさ耳で両手を上げている" width="1147" height="928">
-      <h1>読み分けちゃん2 <span class="badge">v2.30</span></h1>
+<main id="top">
+
+<!-- 1 頭 ・ 2 声の見本 -->
+<section class="hero" id="what">
+  <div class="in stage">
+    <div class="say">
+      <h1>いつものリスナーに、<br>いつもの声を。</h1>
+      <p class="lead">VOICEVOXも、棒読みちゃんも。読み上げソフトをまたいで、一人ずつ声を決められる、Windows用のコメント読み上げアプリです。</p>
+      <p class="fact">無料・Windows 10／11（64bit）専用</p>
+      <div class="acts">
+        <button class="go" id="hear" type="button">▶ 声を聞く（14秒）</button>
+        <a class="go sub" href="#download">無料でダウンロード</a>
+      </div>
+      <p class="hint"><span id="hint" role="status">最初と最後の声を、聞き比べてみてください。</span></p>
     </div>
-    <p class="tagline">いつものリスナーに、いつもの声を。</p>
-    <p class="hero-lead" id="what">配信のコメントを、リスナーごとに違う声で読み上げます。声を聞けば、画面を見なくても誰のコメントか分かります。まずは本体だけで声を試して、慣れてきたら常連さんだけ好きな声に。</p>
-    <ul class="hero-marks">
-      <li>無料</li><li>Windows 10・11（64bit）</li><li>本体だけで試せます</li><li>ツイキャス・YouTube など 8 サイトに対応</li>
-    </ul>
-    <p class="hero-coexist"><a href="#coexist">OBS・わんコメ・棒読みちゃんをお使いの方も、併用できます →</a></p>
-    <p class="copy-url"><button type="button" id="copy-url">あとで PC で見る：URL をコピー</button><span class="copy-url-text" hidden>https://mugonkun.github.io/yomiwakechan_v2/</span></p>
-    <p class="hero-links"><a class="dl-button" href="#download">ダウンロード</a><a class="hero-guide" href="#start">はじめ方（4 ステップ）→</a></p>
-    <p class="hero-meta">v2.30・2026-12-22 公開・約 69MB</p>
-    <div class="voice-sample">
-      <p class="voice-title"><b>▶ 声を聞いてみる（14 秒）</b></p>
-      <audio controls preload="metadata" src="assets/voice-sample.mp3">お使いのブラウザでは再生できません（<a href="assets/voice-sample.mp3">音の檔を開く</a>）</audio>
-      <p class="voice-note">3 人のコメントを、それぞれ別の声で読んだ例です（4 つ目は 1 人目と同じ声）。この見本は、無料の VOICEVOX を入れた時の声です。本体だけの時は、Windows 標準の声で読みます。<br><small>声：VOICEVOX：四国めたん／VOICEVOX：春日部つむぎ／VOICEVOX：ずんだもん</small></p>
-    </div>
+    <div class="girl" role="img" aria-label="読み分けちゃん。オレンジのつなぎとヘルメット、うさ耳で両手を上げている"></div>
   </div>
-  <figure class="hero2-shot">
-    <a href="screenshots/webinstruct/v230screenshots/timeline.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/timeline.png" alt="配信中の画面（タイムライン）。中央の帯にいま読んでいる 1 件、上にこれから読む分、下に読み終えた分" width="1280" height="819"></a>
-    <figcaption>配信中の画面。いま読んでいる 1 件、これから読む分、読み終えた分が流れます（クリックで拡大）</figcaption>
-  </figure>
-</section>
-
-<section class="sites" aria-label="対応サイト">
-  <span class="sites-label">対応サイト</span>
-  <ul>
-    <li>ツイキャス</li><li>YouTube</li><li>ニコニコ生放送</li><li>Twitch</li><li>ふわっち</li><li>ミクチャ</li><li>Kick※</li><li>ミラティブ※</li>
-  </ul>
-  <p class="sites-note">※ Kick・ミラティブは利用規約で自動取得を制限しているサイトです（<a href="history.html#whatsnew-v222-notice">注意書き</a>）</p>
-</section>
-
-<p class="update-bar" id="news"><b>v2.30 に更新した方へ</b>：画面の並びが変わりました。設定も、リスナーごとの登録もそのままです。<a href="history.html#moving">→ 引っ越し先の一覧</a></p>
-
-<!-- ============================================================ -->
-<h2 id="features">できること</h2>
-
-<ul class="cards6">
-  <li><b>🗣 常連さんは声でわかる</b>よく来る人だけ、好きな声と名前の読みかたに。登録していない人のコメントも、そのまま読みます。</li>
-  <li><b>🎙 話している間は待ってくれる</b>OBS とつなぐと、あなたが話している間は次の読み上げを始めません。声がかぶりにくくなります。</li>
-  <li><b>🆓 無料で、すぐ試せる</b>Windows 標準の音声だけで試せます。棒読みちゃんや VOICEVOX など 11 種に対応し、入っている物は自動で探します。</li>
-  <li><b>☝ 読むコメントは自分で選べる</b>届いた順に全部読むか、選んだコメントだけを読むかを切り替えられます。長い読み上げは途中で止められます。</li>
-  <li><b>💎 混んでも置いていかれない</b>コメントがたまると、優先度の低い物から自動で読み飛ばします。有料アイテムは自動の読み飛ばしの対象外で、右の列に分けて出ます。</li>
-  <li><b>🗨 わんコメの演出はそのまま</b>わんコメをお使いなら、読み上げに合わせてコメントを送れます。今のテンプレートや演出はそのまま使えます（受け取りは読み分けちゃん2 側に替えます）。</li>
-</ul>
-
-<p class="more-link"><a href="features.html">すべての機能を見る →</a></p>
-
-<!-- ============================================================ -->
-<h2 id="coexist">今の配信環境と一緒に使えます</h2>
-
-<ul class="coexist">
-  <li><b>わんコメ</b>テンプレートや演出はそのまま使えます。コメントの受け取りは読み分けちゃん2 側に替えます。</li>
-  <li><b>棒読みちゃん</b>声の 1 つとして使えます。今の辞書はそのまま効きます（声や速さは読み分けちゃん2 側で決めます）。</li>
-  <li><b>OBS</b>話している間に読み上げを待たせる機能は、OBS のシーンや設定を書き換えません。</li>
-</ul>
-
-<p class="more-link"><a href="#faq">くわしい答えと、試し方・戻し方 →</a></p>
-
-<!-- ============================================================ -->
-<h2 id="defaults">細かい設定は、あとからで大丈夫。</h2>
-
-<p>配信サイトなどの初期設定を済ませれば、次の事は個別に設定しなくても働きます。</p>
-
-<ul class="checklist">
-  <li>ほかの読み上げソフトが無くても声が出ます</li>
-  <li>初めて来た人も、登録なしで読みます</li>
-  <li>「wwwwww」の連打は短く読みます</li>
-  <li>同じ人が続けて書いたら、名前のくり返しを省きます</li>
-  <li>有料アイテムは、混んだ時の自動の読み飛ばしから外れます</li>
-  <li>コメントを受け取れなくなったら、理由を画面に出します</li>
-</ul>
-
-<!-- ============================================================ -->
-<h2 id="start">はじめ方（4 ステップ）</h2>
-
-<p>初回は設定ウィザードが案内し、受信を始める前は、次に押すボタンを画面の一番上で教えます。</p>
-
-<div class="start-grid">
-<ol class="steps">
-  <li><b>読み分けちゃん2 を入れる</b><br>
-    下の<a href="#download">ダウンロード</a>から入手して実行します（ダウンロードは Google Chrome をお勧めします）。電子署名を購入していないため、Windows の青い警告の画面が出ます
-    （<a href="#smartscreen">この警告について</a>）。<b>「詳細情報」→「実行」</b>で進めてください。管理者権限は要りません。</li>
-  <li><b>画面の案内に沿って設定する</b><br>
-    初回に設定ウィザードが開きます。使う配信サイトと配信者 ID などを決めます（あとから変えられます）。</li>
-  <li><b>声を試す</b><br>
-    主画面の一番上の<b>［声を試す］</b>で、音が出るかを確かめます。</li>
-  <li><b>受信を始める</b><br>
-    <b>［受信開始］</b>（読み上げソフトもまとめて起動するなら<b>［一括起動して受信開始］</b>）を押すと、コメントを受け取って読み上げます。</li>
-</ol>
-
-<figure>
-  <a href="screenshots/webinstruct/v230screenshots/timeline-ready.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/timeline-ready.png" alt="受信前の主画面。一番上の帯に「準備ができました」の案内と［受信開始］［声を試す］" width="1280" height="819" loading="lazy"></a>
-  <figcaption>受信前の主画面。一番上の帯が、次に押すボタンを教えます（クリックで拡大）</figcaption>
-</figure>
-</div>
-
-<p class="soft"><small>もっと声を増やしたくなったら、無料の <a href="https://voicevox.hiroshiba.jp/">VOICEVOX</a> を入れてください（後からで構いません。お歌には VOICEVOX が要ります）。画面つきの詳しい手順は<a href="streamer.html">配信者向けガイド</a>へ。</small></p>
-
-<!-- ============================================================ -->
-<h2 id="author">入れる前に知っておいてほしい事</h2>
-
-<dl class="trust">
-  <dt>誰が作っているか</dt>
-  <dd>作者（本ソフトの権利者）：X アカウント <a href="https://x.com/mugonkun">@mugonkun</a> の所有者。前身のソフトを 4 年間、自分の配信で使い込み、全面的に作り直しました（<a href="about.html">開発の背景</a>）。最新情報・お知らせと、不具合報告・要望の窓口は、読み分けちゃん2 のアカウント X <a href="https://x.com/yomiwakechan">@yomiwakechan</a> です。</dd>
-  <dt>公式の配布元</dt>
-  <dd>このページと、GitHub の配布ページ（<a href="https://github.com/mugonkun/yomiwakechan_v2">github.com/mugonkun/yomiwakechan_v2</a>）だけです。ほかの場所で配布されているファイルは実行しないでください（本ソフトの再配布は禁止しています）。</dd>
-  <dt>Windows の警告</dt>
-  <dd>
-<div class="warn" id="smartscreen">
-  <span class="warn-title">⚠ インストーラの実行時に Windows の警告（青い画面）が出ます</span>
-  <p>インストーラを実行すると「<b>Windows によって PC が保護されました</b>」という青い画面が
-  表示されます。これは本ソフトが電子署名を購入していないために出るもので、次の手順で進めてください。</p>
-  <ol>
-    <li>青い画面の「<b>詳細情報</b>」をクリック</li>
-    <li>右下に現れる「<b>実行</b>」をクリック</li>
+  <ol class="bands" id="bands" aria-label="声の見本">
+    <li class="v-yuzu"><button type="button"><span class="in"><span class="mark" aria-hidden="true">▶</span><img class="ic" src="assets/icon-yuzu.webp" alt="" width="160" height="160"><span class="who">ゆずさん</span><span class="txt">こんばんは、今日も来たよ。</span></span></button></li>
+    <li class="v-haru"><button type="button"><span class="in"><span class="mark" aria-hidden="true">▶</span><img class="ic" src="assets/icon-haru.webp" alt="" width="160" height="160"><span class="who">はるさん</span><span class="txt">初見です。よろしくお願いします。</span></span></button></li>
+    <li class="v-komugi"><button type="button"><span class="in"><span class="mark" aria-hidden="true">▶</span><img class="ic" src="assets/icon-komugi.webp" alt="" width="160" height="160"><span class="who">こむぎさん</span><span class="txt">今日は何をするんですか？</span></span></button></li>
+    <li class="v-yuzu"><button type="button"><span class="in"><span class="mark" aria-hidden="true">▶</span><img class="ic" src="assets/icon-yuzu.webp" alt="" width="160" height="160"><span class="who">ゆずさん</span><span class="txt">はるさん、いらっしゃい！</span><span class="again">もう一度</span></span></button></li>
   </ol>
-  <p>同梱のコメント取得プログラムの初回起動時にも、同様の警告や
-  ファイアウォールの確認が表示されることがあります。同じように許可して進めてください。コメント取得プログラムは配信サイトからコメントを受け取り、同じ PC の中で読み分けちゃん2 へ渡します。</p>
-  <p><b>この手順で実行してよいのは、この公式配布ページから入手したファイルだけです。</b>
-  ほかの場所で配布されているファイルは実行しないでください（本ソフトの再配布は禁止しています）。</p>
-</div>
-  <details class="mini">
-  <summary>公式版の印（来歴の署名）について</summary>
-  <p>インストール時の Windows の青い警告は、読み分けちゃん2 に Windows が確かめる電子署名（コード署名の証明書）を付けていないために出るもので、公式版でも出ます。「来歴の署名：検証済み」は、作者が公式版を作る時に付ける印を本体が自分で確かめた結果で、「ログ・更新・報告 ＞ バージョン情報」に出ます。どちらも安全を保証する物ではないので、入手は公式配布ページからにしてください。</p>
-  </details>
-  </dd>
-  <dt>ログ</dt>
-  <dd>
-<div class="note">
-  <span class="note-title">💡 動作ログの記録について</span>
-  不具合が起きたときに原因を調べられるよう、動作の記録（ログ）をお使いの PC の中に保存します。
-  <b>ログが自動で外部に送信されることはありません。</b>
-  不具合のご報告の際にログの提供をお願いすることがありますが、提供するかどうかはご自身の判断で構いません。<br>
-  <small>※「機能・連携 ＞ AI連携」の「送信内容をログに残す（テスト用・API キーは伏せます）」は既定オフです。
-  オンにすると AI へ送った会話の本文が手元のファイルに残るので、ログを人に渡すときはご注意ください。</small>
-</div>
-  </dd>
-  <dt>ほかのアプリの設定</dt>
-  <dd>OBS・わんコメ・棒読みちゃんの設定ファイルは書き換えません（例外は 1 つだけ＝<a href="#faq-undo">試してみて、合わなければ戻せますか？</a>の答えに）。</dd>
-  <dt>困ったとき・質問は</dt>
-  <dd>X <a href="https://x.com/yomiwakechan">@yomiwakechan</a> へのリプライ・DM でどうぞ（詳しくは<a href="#contact">連絡先</a>）。</dd>
-</dl>
-
-<!-- ============================================================ -->
-<h2 id="download">ダウンロード</h2>
-
-<p>下のボタンで配布一覧（GitHub の Releases ページ）が開きます。開いたページの <b>Assets</b> にある
-<b>yomiwakechan2-setup-v2.30.exe</b>（末尾が .exe のファイル）を選ぶと、ダウンロードが始まります。</p>
-
-<p><b>ダウンロードは、Google Chrome をお勧めします。</b>Microsoft Edge では、ダウンロードが止められて進めない事があります。
-入れた後の更新は、読み分けちゃん2 の中から行えます（ブラウザでのダウンロードは、初めの 1 回だけです）。</p>
-
-<div class="dl-box">
-  <a class="dl-button" href="https://github.com/mugonkun/yomiwakechan_v2/releases/latest">
-    最新版の配布ページを開く
-  </a>
-  <p class="dl-note">yomiwakechan2-setup-v2.30.exe（約 69MB）／ Windows 10・11（64bit）<br>
-  最新版 v2.30（2026-12-22 公開）／ <a href="history.html#whatsnew-v230">v2.30 の更新内容</a>／ <a href="history.html">更新情報</a></p>
-</div>
-
-<figure>
-  <a href="screenshots/webinstruct/v230screenshots/download-assets.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/download-assets.png" alt="GitHub の配布ページ。Assets の中の yomiwakechan2-setup-v2.30.exe に印" width="1042" height="313" loading="lazy"></a>
-  <figcaption>GitHub の配布ページでは、Assets の中の .exe を押します（クリックで拡大）</figcaption>
-</figure>
-
-<p>以前の版からは上書きインストール、またはアプリの［更新を確認］で更新でき、設定はそのまま引き継がれます（［更新を確認］は v2.30 では「ログ・更新・報告 ＞ バージョン情報」、それより前の版では「バージョン情報」タブに在ります）。</p>
-
-<h3>動作環境</h3>
-<ul>
-  <li>Windows 10 / 11（64bit）</li>
-  <li>.NET 10 Desktop Runtime（未導入でもインストーラが自動で導入します）</li>
-</ul>
-<ul class="env-voice">
-  <li><b>本体だけで試せます</b>（Windows 標準の音声で読み上げます）</li>
-  <li>声を増やすなら無料の <a href="https://voicevox.hiroshiba.jp/">VOICEVOX</a>（後からでも OK・お歌機能には VOICEVOX が必要）</li>
-</ul>
-<details class="env-more">
-<summary>対応する読み上げソフトを全部見る</summary>
-<ul>
-      <li><b>VOICEVOX（無料・お勧め）</b> … <a href="https://voicevox.hiroshiba.jp/">https://voicevox.hiroshiba.jp/</a><br>
-        <small>多彩な声・お歌機能をフルに使うには VOICEVOX の導入をお勧めします（別途インストール・後からでも OK）</small></li>
-      <li>COEIROINK / AivisSpeech（いずれも無料）</li>
-      <li>棒読みちゃん（無料）</li>
-      <li><b>irodori-TTS-for-yomiwakechan（GPU 推奨）</b>：感情や演技指示のできる声。
-        <a href="https://mugonkun.github.io/irodori-tts-for-yomiwakechan/">配布ページ</a>のインストーラで導入します（CUDA 版／Radeon 版）。
-        Irodori-TTS-Server（コマンドライン導入）をお使いの方はそのまま使えます<br>
-        <small>GPU（GeForce RTX シリーズ／Radeon）推奨。CPU でも動作し実配信でも使えますが、実用的ではありません
-        （<a href="streamer.html#irodori">ガイド 10 章</a>）</small></li>
-      <li>VOICEROID2 / CeVIO AI / CeVIO CS7 / VOICEPEAK（各製品のライセンスをお持ちの方のみ）<br>
-        <small>※ VOICEPEAK は<b>配信のために新しく購入することはお勧めしません</b>
-        （1 回しゃべるたびに数秒の待ちが避けられません）。すでにお持ちの方はお使いいただけます。</small></li>
-</ul>
-</details>
-
-<!-- ============================================================ -->
-<h2 id="scenes">画面で見る</h2>
-
-<div class="scenes">
-<figure>
-  <a href="screenshots/webinstruct/v230screenshots/timeline-hold.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/timeline-hold.png" alt="話している間の主画面。上の段に「発話ホールド中」、中央の帯は「次に読む」" width="1280" height="819" loading="lazy"></a>
-  <figcaption>あなたが話している間、次の読み上げは待っています（クリックで拡大）</figcaption>
-</figure>
-<figure>
-  <a href="screenshots/webinstruct/v230screenshots/timeline-busy.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/timeline-busy.png" alt="主画面。上の段に滞留の件数、右の列に有料アイテム" width="1280" height="819" loading="lazy"></a>
-  <figcaption>コメントがたまると、たまった件数が出て、優先度の低い物から読み飛ばします。ギフトは右の列に残ります（クリックで拡大）</figcaption>
-</figure>
-<figure>
-  <a href="screenshots/webinstruct/v230screenshots/listener.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/listener.png" alt="リスナー設定。左に来たことのある人の一覧、右に声・敬称・優先度" width="1280" height="819" loading="lazy"></a>
-  <figcaption>常連さんに声・敬称・優先度を決める画面。来た事のある人の一覧から選べます（クリックで拡大）</figcaption>
-</figure>
-<figure>
-  <a href="screenshots/webinstruct/v230screenshots/timeline-select.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v230screenshots/timeline-select.png" alt="選択モードの主画面" width="1280" height="819" loading="lazy"></a>
-  <figcaption>選択モードでは、選んだコメントだけを読みます（クリックで拡大）</figcaption>
-</figure>
-</div>
-
-<!-- ============================================================ -->
-<h2 id="play">こんな遊び方も</h2>
-
-<ul class="cards3">
-  <li><b>🎵 コメントがそのまま歌に</b>（お歌）コメントに音符を書くと歌います。決めた言葉だけなら誰でも歌わせられます。<a href="song.html">お歌ガイド →</a></li>
-  <li><b>📣 あいさつやお礼を自動で</b>（シャウト）初めて来た人・久しぶりの人・ギフトに、決めた言葉を決めた声で。</li>
-  <li><b>🎛 ボタン 1 つで効果音や場面の切替</b>（パッド）効果音・決まり文句・OBS の場面の切替を 1 押しに。</li>
-</ul>
-
-<p class="more-link"><a href="features.html">字幕・英訳・AI との会話もできます → すべての機能</a></p>
-
-<!-- ============================================================ -->
-<section id="faq">
-<h2>いまの配信環境がある方へ</h2>
-
-<dl class="faq">
-  <dt>わんコメの今の見た目のまま使えますか？</dt>
-  <dd>読み上げを始めたコメントを、わんコメで選んだ枠へ 1 件ずつ送ります。テンプレートや演出はわんコメ側の設定のまま使えます。わんコメ側では配信サイトに「接続」せず、受ける枠の「書き出し」だけを ON にしてください（接続したままだと、同じコメントが 2 回出ます）。コメントは読み上げを始めた時に送るので、読み上げが遅れている間は、わんコメの表示も同じだけ遅れます。混雑で自動的に読み飛ばした分も送られます（既定）。［滞留コメント破棄］で飛ばした分は送られません。わんコメ連携は既定でオフなので、使わない方は何もしなくて構いません。</dd>
-
-  <dt>棒読みちゃんをそのまま使えますか？</dt>
-  <dd>棒読みちゃんを声の 1 つとして使えます。声（棒読みちゃんに内蔵の 8 声）・速さ・高さ・音量は読み分けちゃん2 側の設定で渡すので、棒読みちゃんの画面で選んでいる声や速さは使われません。棒読みちゃんの辞書は、棒読みちゃん側でそのまま掛かります。ほかのツールからも同じ棒読みちゃんへコメントが届く設定のままだと 2 回読む事があるので、今の連携の読み上げは止めてからお使いください。</dd>
-
-  <dt>OBS の設定は変わりませんか？</dt>
-  <dd>話している間に読み上げを待たせる機能は、OBS の指定した音声入力（既定は「マイク」・1 つ）の音量を受け取るだけで、OBS へは何も書き込みません。感度の設定は無く、OBS 側のノイズゲートで調整します。字幕と切替演出は、シーンの一覧で「置く」を押した時だけ、そのシーンに専用のブラウザソースを作ります。どれも既定でオフです。</dd>
-
-  <dt>コメントが一気に来たらどうなりますか？</dt>
-  <dd>読み上げ待ちが 10 件（変えられます）を超えると、超えた分を優先度の低いコメントから読み飛ばします。コメントは消えず画面に残り、ダブルクリックで後から読めます。有料アイテムは既定で自動の読み飛ばしから外れます（無料アイテムは対象です）。［滞留コメント破棄］（たまった分を飛ばして最新へ）を押した時は、有料アイテムも含めて飛ばします。</dd>
-
-  <dt id="faq-undo">試してみて、合わなければ戻せますか？</dt>
-  <dd>管理者権限は要らず、自分のユーザーだけに入れます。受信を始める前でも、［声を試す］・わんコメ連携の［テスト送信］・OBS連携の［接続を試す］で確かめられます。アンインストールしても設定やリスナーの登録は残るので、完全に消す時は <code>%LOCALAPPDATA%&#92;yomiwakechan2&#92;</code> などを手で削除してください。OBS・わんコメ・棒読みちゃんの設定ファイルは書き換えません（音声の出力先を「既定」以外にした時だけ、VOICEROID2・CeVIO の再生デバイスの項目を書き換えます）。
-    <p class="faq-steps-title"><b>今の環境を残したまま試す</b></p>
-    <ol class="faq-steps">
-      <li>読み分けちゃん2 を入れる（管理者権限は要りません。OBS・わんコメ・棒読みちゃんの設定ファイルは書き換えません）</li>
-      <li>［声を試す］で音を確かめる</li>
-      <li>わんコメを使うなら：わんコメ側で配信サイトの「接続」を外し、受ける枠の「書き出し」だけ ON にしてから、「機能・連携 ＞ わんコメ連携」を有効にして［テスト送信］</li>
-      <li>話している間の待機を使うなら：「機能・連携 ＞ OBS連携」に接続先とパスワードを入れて［接続を試す］</li>
-      <li>今まで棒読みちゃんへ読ませていた連携は止める（止めないと 2 回読む事があります）</li>
-    </ol>
-    <p class="faq-steps-title"><b>元に戻す</b></p>
-    <ol class="faq-steps">
-      <li>「機能・連携 ＞ わんコメ連携」の✓を外す</li>
-      <li>わんコメ側の配信サイトの「接続」を元に戻す</li>
-      <li>止めていた読み上げの連携を戻す</li>
-      <li>読み分けちゃん2 を終了する。消す時は Windows の「インストールされているアプリ」からアンインストールできます（設定とリスナーの登録は残ります）</li>
-    </ol>
-  </dd>
-</dl>
+  <audio id="au" preload="metadata" src="assets/voice-sample.mp3"></audio>
+  <div class="after"><div class="in">
+    <p>見本の3人は、それぞれ違うVOICEVOXの声で読んでいます。本体だけで使う時は、Windows標準の声で読みます。</p>
+    <p>声　VOICEVOX：四国めたん ／ VOICEVOX：春日部つむぎ ／ VOICEVOX：ずんだもん</p>
+    <button class="copy" type="button">URLをコピーしてPCで見る</button><p class="said" role="status"></p>
+  </div></div>
 </section>
 
-<!-- ============================================================ -->
-<h2 id="audience">あなたはどちらですか？</h2>
+<!-- 3 配信サイト -->
+<section class="sec" id="sites"><div class="in sites">
+  <div>
+    <h2>8つの配信サイトに対応</h2>
+    <p class="lead">複数のサイトで同時に配信する時も、コメントをまとめて受け取れます。</p>
+  </div>
+  <div>
+    <ul><li>ツイキャス</li><li>YouTube</li><li>ニコニコ生放送</li><li>Twitch</li><li>ふわっち</li><li>ミクチャ</li><li>Kick ※</li><li>ミラティブ ※</li></ul>
+    <p class="cap">※ Kick・ミラティブは、利用規約でコメントの自動取得を制限しています。<a href="history.html#whatsnew-v222-notice">利用前の注意を読む</a></p>
+    <p class="links"><a href="streamer.html#firstrun">配信サイトの設定方法を見る</a></p>
+  </div>
+</div></section>
 
-<p>ご案内は、2 つに分かれています。</p>
+<!-- 4 ソフトをまたぐ -->
+<section class="sec alt" id="features"><div class="in">
+  <h2>好きな声を、ひとつの配信に。</h2>
+  <p class="lead">上の見本は、3人ともVOICEVOX。別々の読み上げソフトから声を選ぶこともできます。</p>
+  <div class="cast">
+    <div>
+      <p>例えば、こんな組み合わせです。</p>
+      <h3>3人の声の割り当て例</h3>
+      <ul class="pair">
+        <li class="v-yuzu"><img class="ic" src="assets/icon-yuzu.webp" alt="" width="160" height="160"><span>ゆずさん</span><span aria-hidden="true">→</span><span>VOICEVOX</span></li>
+        <li class="v-haru"><img class="ic" src="assets/icon-haru.webp" alt="" width="160" height="160"><span>はるさん</span><span aria-hidden="true">→</span><span>COEIROINK</span></li>
+        <li class="v-komugi"><img class="ic" src="assets/icon-komugi.webp" alt="" width="160" height="160"><span>こむぎさん</span><span aria-hidden="true">→</span><span>棒読みちゃん</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>対応する読み上げソフト　11種類</h3>
+      <dl class="soft">
+        <dt>最初から使える</dt><dd><span>Windows標準音声（SAPI5）</span></dd>
+        <dt>無料で追加できる</dt><dd><span>VOICEVOX<span class="tag v-yuzu"><img class="ic" src="assets/icon-yuzu.webp" alt="" width="160" height="160">ゆずさん</span></span><span>COEIROINK<span class="tag v-haru"><img class="ic" src="assets/icon-haru.webp" alt="" width="160" height="160">はるさん</span></span><span>AivisSpeech</span><span>棒読みちゃん<span class="tag v-komugi"><img class="ic" src="assets/icon-komugi.webp" alt="" width="160" height="160">こむぎさん</span></span></dd>
+        <dt>製品をお持ちの方へ</dt><dd><span>VOICEROID2</span><span>CeVIO AI</span><span>CeVIO CS7</span><span>VOICEPEAK</span></dd>
+        <dt>演技を指示して声を作る</dt><dd><span>irodori-TTS-for-yomiwakechan</span><span>Irodori-TTS-Server</span></dd>
+      </dl>
+    </div>
+  </div>
+  <div class="set">
+    <div>
+      <p>読み分けちゃん2を起動すると、PCで使える読み上げソフトを探します。声は後から増やせます。</p>
+      <h3 style="margin-top:28px">まずは、よく来てくれる人だけでも。</h3>
+      <p style="margin-top:.8em">声を決めていない人のコメントも読みます。気に入った声が見つかったら、その人の名前の読み方や、さん付け、話す速さも一緒に決められます。</p>
+      <p class="links"><a href="streamer.html#preregister">リスナーの声を決める手順を見る</a></p>
+    </div>
+    <figure>
+      <a class="shot" style="aspect-ratio:1048/550" href="assets/listener-yuzu.png"><img src="assets/listener-yuzu.png" alt="リスナー設定の画面。ゆずさんの読みかた・敬称・試し読みの欄と、読み上げソフトと声を選ぶ欄" loading="lazy" style="width:122.14%;margin:-3.82% 0 0 -22.14%"></a>
+      <figcaption class="cap">「リスナー設定」で人を選び、読み上げソフトと、その中の声を選びます。［試し読み］で聞きながら調整できます。</figcaption>
+    </figure>
+  </div>
+  <div class="fine">
+    <p>製品の声を使うには、各製品のライセンスが必要です。irodori系はGPUを推奨しています。</p>
+    <p>VOICEPEAKは発話ごとに数秒の待ちが生じるため、配信用に新しく購入することはおすすめしていません。</p>
+    <p class="links"><a href="streamer.html#install">声を増やすには</a><a href="streamer.html#irodori">irodori系の声を使うには</a></p>
+  </div>
+</div></section>
 
-<div class="cards">
-  <a class="card" href="streamer.html">
-    <h3>🎙 配信で使ってみたい方へ</h3>
-    <p>インストールから最初の配信で使うまでと、OBS・わんコメ・AI連携・音声認識のつなぎ方の手引きです。</p>
-    <span class="go">配信者向けガイドへ →</span>
-  </a>
-  <a class="card" href="song.html">
-    <h3>🎵 お歌機能を試してみたい方へ</h3>
-    <p><b>コメントに音符を書くと、そのとおりに歌います</b>。ドレミの書き方から、配信で歌わせる時までの手引きです（VOICEVOX が必要）。</p>
-    <span class="go">お歌ガイドへ →</span>
-  </a>
-</div>
+<!-- 5 今の環境 -->
+<section class="sec" id="coexist"><div class="in">
+  <h2>今使っているものは、どうなる？</h2>
+  <p class="lead">棒読みちゃんの辞書も、わんコメの表示や演出も、引き続き使えます。コメントをどこで受け取り、どこで読むかを決めておきましょう。</p>
+  <ul class="keep">
+    <li><h3>棒読みちゃん</h3><p><small>そのまま使えるもの</small>今までに登録した辞書。棒読みちゃんの声も選べます。</p><p><small>替える所</small>声・速さ・高さ・音量は読み分けちゃん2で決めます。二度読みを防ぐため、今までの連携からの読み上げは止めます。</p></li>
+    <li><h3>わんコメ</h3><p><small>そのまま使えるもの</small>コメント表示のテンプレートや、WordPartyの演出。</p><p><small>替える所</small>読み分けちゃん2でコメントを受け取ります。わんコメ側では配信サイトに「接続」せず、受ける枠の「書き出し」だけをオンにします。</p></li>
+    <li><h3>VOICEVOXなどの読み上げソフト</h3><p><small>そのまま使えるもの</small>PCに入っているソフトと、その声。</p><p><small>替える所</small>読み分けちゃん2で使う声を選びます。配信の準備と一緒に起動するソフトも選べます。</p></li>
+    <li><h3>OBS Studio</h3><p><small>そのまま使えるもの</small>今のシーンやソース。マイク検出では音量を受け取るだけです。</p><p><small>替える所</small>字幕や演出を使う時は、必要なシーンに専用のブラウザソースを置きます。</p></li>
+    <li><h3>読み上げは初めて</h3><p><small>そのまま使えるもの</small>Windowsに入っている声。</p><p><small>替える所</small>まずは本体だけで試せます。声を増やしたくなったら、無料のVOICEVOXからどうぞ。</p></li>
+  </ul>
+  <div class="note">
+    <h4>わんコメをお使いの方へ</h4>
+    <p>わんコメ側でも配信サイトに接続していると、同じコメントが2回表示されます。</p>
+    <p>読み分けちゃん2からは、読み上げを始める時にコメントを送ります。読み上げが遅れている時は、表示も同じだけ遅れます。</p>
+    <p class="links"><a href="streamer.html#onecomme">わんコメとのつなぎ方</a><a href="streamer.html#obs">OBSとのつなぎ方</a></p>
+  </div>
+  <div class="faq" id="faq">
+    <details id="faq-undo"><summary>合わなかったら、元に戻せますか？</summary>
+      <p>使った連携だけ、次の順に戻してください。</p>
+      <ol class="num">
+        <li>読み分けちゃん2の「機能・連携 ＞ わんコメ連携」をオフにします。</li>
+        <li>わんコメ側の配信サイトの「接続」を元に戻します。</li>
+        <li>止めていた読み上げの連携を元に戻します。</li>
+        <li>OBSに字幕や演出を置いた場合は、それぞれの設定画面で、置いたシーンのチェックを外します。</li>
+        <li>読み分けちゃん2を終了します。</li>
+      </ol>
+      <p>本体はWindowsの「インストールされているアプリ」から削除できます。アンインストール後も、設定とリスナーの登録は残ります。</p>
+    </details>
+    <details><summary>ほかのソフトの設定も変わりますか？</summary>
+      <p>OBS・わんコメ・棒読みちゃんの設定ファイルは書き換えません。</p>
+      <p>音声の出力先を「既定」以外にした時は、VOICEROID2・CeVIOの再生デバイスの設定を変更します。</p>
+    </details>
+  </div>
+</div></section>
 
-<!-- ============================================================ -->
-<h2 id="beta">ご利用にあたってのお願い</h2>
+<!-- 6 配信中 -->
+<section class="sec alt" id="scenes"><div class="in">
+  <h2>いま、どのコメントを読んでいる？</h2>
+  <p class="lead">真ん中に、いま読んでいる1件。その前後に、これから読むコメントと、読み終えたコメントが並びます。</p>
+  <p class="lead">ギフトやメンバー加入は、右の「収益」の列でも確かめられます。</p>
+  <figure>
+    <div class="tl">
+      <div><h4>すべて</h4><ol>
+        <li class="state">これから読む</li>
+        <li><img class="ic" src="assets/icon-mugicha.webp" alt="" width="160" height="160"><span><b>むぎ茶さん</b><span>そのマップ、右から行けるよ</span></span></li>
+        <li><img class="ic" src="assets/icon-mugicha.webp" alt="" width="160" height="160"><span><b>むぎ茶さん</b><span>アイテム ×3</span></span></li>
+        <li><img class="ic" src="assets/icon-haru.webp" alt="" width="160" height="160"><span><b>はるさん</b><span>おお〜、うまい</span></span></li>
+        <li class="state">いま読んでいます</li>
+        <li class="now v-yuzu"><img class="ic" src="assets/icon-yuzu.webp" alt="" width="160" height="160"><span><b>ゆずさん</b><span>さっきのところ、もう一回見たい</span></span></li>
+        <li class="state">読み上げ済み</li>
+        <li class="past"><img class="ic" src="assets/icon-komugi.webp" alt="" width="160" height="160"><span><b>こむぎさん</b><span>今日は何をするんですか？</span></span></li>
+        <li class="past"><img class="ic" src="assets/icon-haru.webp" alt="" width="160" height="160"><span><b>はるさん</b><span>初見です。よろしくお願いします。</span></span></li>
+      </ol></div>
+      <div><h4>注目</h4><ol>
+        <li><img class="ic" src="assets/icon-mugicha.webp" alt="" width="160" height="160"><span><b>むぎ茶さん</b><span>アイテム ×3</span></span></li>
+        <li><img class="ic" src="assets/icon-yuzu.webp" alt="" width="160" height="160"><span><b>ゆずさん</b><span>さっきのところ、もう一回見たい</span></span></li>
+      </ol></div>
+      <div><h4>収益</h4><ol>
+        <li><img class="ic" src="assets/icon-mugicha.webp" alt="" width="160" height="160"><span><b>むぎ茶さん</b><span>アイテム ×3</span></span></li>
+        <li><img class="ic" src="assets/icon-yuzu.webp" alt="" width="160" height="160"><span><b>ゆずさん</b><span>メンバー加入</span></span></li>
+      </ol></div>
+    </div>
+    <figcaption class="cap">タイムラインの使用例です。リスナーとコメントは架空のものです。</figcaption>
+  </figure>
 
-<ul>
-  <li><b>まだ発展途上の項目があります。</b>不具合や、動作が育ちきっていないところがあります
-    （<a href="streamer.html#wip">既知の発展途上項目</a>）。気づいたことがあれば、ぜひ教えてください。
-    皆さんの報告が、そのまま次の版の品質になります。</li>
-  <li><b>AI連携を使う方へ。</b>接続先がローカルでもクラウドでも、アプリ内の「この機能について」を読んで
-    「同意して使用する」にチェックを入れないと、AI の一覧と設定は使えません。外部の AI サービスに接続する場合は、
-    送信される内容・利用料金・免責を必ずお読みください（<a href="streamer.html#ai-notice">同じ内容をガイドにも載せています</a>）。</li>
-  <li><b>使用期限について</b>：開発途上の機能を多く含むため、安全のための予防的措置として使用期限を
-    設定しています（古い版が使われ続けることを防ぐためのもので、機能制限が目的ではありません）。
-    使用期限はアップデートのたびに約 1 年延長される予定です。期限が近づいたら、
-    このページまたはアプリ内の「ログ・更新・報告 ＞ バージョン情報」から新しいバージョンを入手してください。</li>
-  <li><b>再配布はしないでください。</b>お知り合いに紹介いただけるときは、
-    この公式配布ページの URL（<code>https://github.com/mugonkun/yomiwakechan_v2</code>）をお伝えください。</li>
-  <li>詳しい利用条件は、インストーラ表示の利用規約・同梱の license.txt をご覧ください
-    （同梱する第三者ソフトウェアのライセンス表記も license.txt にあります）。</li>
-</ul>
+  <div class="beats">
+    <article class="beat">
+      <div>
+        <h3>あなたが話している間は、次のコメントを待つ。</h3>
+        <p>OBSとつなぐと、マイクで話している間は、次の読み上げを始めません。すでに読み始めた1件は、最後まで読みます。</p>
+        <p class="links"><a href="streamer.html#obs">マイク検出の設定を見る</a></p>
+      </div>
+      <figure role="img" aria-label="話し始めても、読んでいるゆずさんの1件は最後まで読む。話している間は待ち、話し終わるとはるさんを読む">
+        <div class="lane"><span>あなたの声</span><div><i style="left:20%;width:42%">話している</i></div></div>
+        <div class="lane"><span>読み上げ</span><div><i class="v-yuzu" style="left:1%;width:30%"><img class="ic" src="assets/icon-yuzu.webp" alt="" width="160" height="160">ゆずさん</i><i class="wait" style="left:33%;width:30%">待っている</i><i class="v-haru" style="left:65%;width:34%"><img class="ic" src="assets/icon-haru.webp" alt="" width="160" height="160">はるさん</i></div></div>
+      </figure>
+    </article>
 
-<h3 id="contact">連絡先・最新情報</h3>
-<ul>
-  <li>最新情報・お知らせ：X <a href="https://x.com/yomiwakechan">@yomiwakechan</a></li>
-  <li>不具合報告・要望：X <a href="https://x.com/yomiwakechan">@yomiwakechan</a> へのリプライ・DM、
-    または配信で直接どうぞ。アプリの「ログ・更新・報告 ＞ 不具合の報告」から、状況とログ（v2.24a からは配信の生ログも選んで）をまとめた報告ファイルを作って
-    ［送信］で開発者へ送ることもできます（自動では送られません）。報告ファイル（zip）は X の DM には添付できません</li>
-</ul>
+    <article class="beat">
+      <div>
+        <h3>コメントが一気に来たら、優先度の低いものから読み飛ばす。</h3>
+        <p>読み上げ待ちが10件を超えると、超えた分を優先度の低いコメントから読み飛ばします。何件まで待たせるかは変えられます。</p>
+        <p>飛ばしたコメントも画面に残ります。後からダブルクリックで読ませることもできます。</p>
+      </div>
+      <figure>
+        <ol class="queue" aria-label="優先度の例"><li>5</li><li>5</li><li>8</li><li class="cut">3</li><li>5</li><li class="pay">有料</li><li>5</li><li>5</li><li class="cut">2</li><li>7</li><li>5</li><li>5</li></ol>
+        <figcaption class="cap">12件たまった時の例です。数字は優先度。低い2件を飛ばして、待ちを10件にします。</figcaption>
+        <p><b>有料アイテムは、既定では自動の読み飛ばしから外れます。</b></p>
+        <p>手動で［滞留コメント破棄］を押した時は、有料アイテムも含めて飛ばします。</p>
+      </figure>
+    </article>
 
-<footer class="site-foot site-foot-v4">
-  <p class="foot-links"><a href="index.html">入口</a> ／ <a href="features.html">できること</a> ／ <a href="streamer.html">ガイド</a> ／ <a href="song.html">お歌</a> ／ <a href="history.html">更新情報</a> ／ <a href="about.html">開発の背景</a></p>
-  <p>作者（本ソフトの権利者）：X アカウント <a href="https://x.com/mugonkun">@mugonkun</a> の所有者</p>
-  <p>公式配布ページ：<a href="https://github.com/mugonkun/yomiwakechan_v2">github.com/mugonkun/yomiwakechan_v2</a></p>
-  <p>最新情報：X <a href="https://x.com/yomiwakechan">@yomiwakechan</a></p>
-  <p>読み分けちゃん2 v2.30</p>
-</footer>
+    <article class="beat">
+      <div>
+        <h3>初見さんには、ごあいさつ。ギフトには、ありがとう。</h3>
+        <p>「自動リアクション」には、初めてのコメント、久しぶりのコメント、ギフト、メンバー加入など、20種類の反応条件があります。</p>
+        <p class="quote">「○○さん、はじめまして。ゆっくりしていってね。」</p>
+        <p>こんなセリフを、好きな声で。名前やアイテム名は、コメントに合わせて差し込めます。</p>
+        <p class="links"><a href="streamer.html#shout">自動リアクションの作り方を見る</a></p>
+      </div>
+      <figure>
+        <a class="shot" style="aspect-ratio:1030/240" href="assets/02-TabShout.png"><img src="assets/02-TabShout.png" alt="自動リアクションの画面。反応条件「初見」と、読み上げる文の欄" loading="lazy" style="width:124.47%;margin:-20.97% 0 0 -23.3%"></a>
+        <figcaption class="cap">「自動リアクション」の設定例です。ここでは、初見さんを迎える別のセリフを設定しています。</figcaption>
+      </figure>
+    </article>
+  </div>
+</div></section>
 
-</div>
+<!-- 7 パッド -->
+<section class="sec" id="pad"><div class="in padgrid">
+  <div>
+    <h2>「はじまるよ！」のひと押しで、ゲーム画面へ。</h2>
+    <p>決まり文句を読み上げて、効果音を鳴らして、OBSのシーンを演出付きで切り替える。</p>
+    <p>いつも一緒にする操作を、パッドのボタンひとつにまとめられます。</p>
+    <p>演出は17種類。絵・文字・色・速さ・時間を変えられます。演出だけを流すことも、シーンだけを切り替えることもできます。</p>
+    <p>パッドはタイムラインに重ねて並べたり、別の窓に出したりできます。</p>
+    <p class="small">VOICEROID2・CeVIO・棒読みちゃんの声をパッドで使う時は、読み上げの順番に並ぶ「キュー型」を選んでください。すぐ鳴らす「即時型」では使えません。</p>
+    <p>OBSを使う機能をひとつでも有効にすると、画面右上に配信・録画のスイッチが現れます。長押しで開始・停止できます。</p>
+    <p class="links"><a href="streamer.html#pad-tips">パッドの作り方</a><a href="streamer.html#obs-scene">OBSの演出とシーン切替</a><a href="streamer.html#obs-output">配信・録画のスイッチ</a></p>
+  </div>
+  <div>
+    <p style="margin:0 0 12px"><b>好きなパッドを押して、演出を見てみてください。</b></p>
+    <div class="screen" id="screen"><video id="fx" muted playsinline preload="none" data-src="assets/transitions.mp4" aria-label="OBSのシーンが切り替わる演出"></video></div>
+    <div class="pads" id="pads" role="group" aria-label="演出を見るパッド"><button type="button" data-i="0" style="background-image:url(assets/fx-keybounce.webp)"><span>はじまるよ！</span></button><button type="button" data-i="1" style="background-image:url(assets/fx-panelrush.webp)"><span>いくぞっ！</span></button><button type="button" data-i="2" style="background-image:url(assets/fx-tsukikage.webp)"><span>ひとやすみ</span></button><button type="button" data-i="3" style="background-image:url(assets/fx-peelpost.webp)"><span>またね！</span></button></div>
+    <p class="cap">このページでは、演出の動きだけを再生します。音は出ません。灰色の部分には、実際の配信ではOBSのシーンが映ります。</p>
+  </div>
+</div></section>
+
+<!-- 8 ほか -->
+<section class="sec alt" id="more"><div class="in">
+  <h2>ほかにも、こんな使い方</h2>
+  <ul class="three">
+    <li><h3>コメントに音符を書くと、歌う。</h3>
+      <p>リスナーが書いた音符と歌詞を、VOICEVOXの声で歌います。譜面を書いて歌わせられるのは、配信者が許可した人です。</p>
+      <p>「おつかれ」などの言葉に、あらかじめ節を付けておけば、その言葉だけのコメントで誰でも歌わせられます。</p>
+      <p class="links"><a href="song.html">歌の書き方を見る</a></p></li>
+    <li><h3>話した言葉を、字幕と英訳に。</h3>
+      <p>マイクの声をPCの中で文字にして、OBSに字幕を出せます。英訳を添えたり、英訳を読み上げたりすることもできます。</p>
+      <p>音声認識と英訳は、使う時に別途準備します。</p>
+      <p class="links"><a href="streamer.html#asr">字幕と英訳の準備</a></p></li>
+    <li><h3>リスナーの呼びかけに、AIが返事。</h3>
+      <p>決めた呼び名で始まるコメントにAIが答え、その返事を読み上げます。配信者がマイクで呼びかけることもできます。</p>
+      <p>PCの中で動くAIと、外部のAIサービスから接続先を選べます。</p>
+      <p class="links"><a href="streamer.html#ai">AI連携の使い方と注意</a></p></li>
+  </ul>
+  <p class="all"><a href="features.html">109件の機能をすべて見る →</a></p>
+</div></section>
+
+<!-- 9 はじめ方 -->
+<section class="sec" id="start"><div class="in">
+  <h2>配信を始める前に、声を聞いてみよう。</h2>
+  <p class="lead">ログインも、コメントの受信も、あとで大丈夫です。</p>
+  <ol class="steps">
+    <li><h3>読み分けちゃん2を入れる</h3><p>下の配布ページからインストーラを入手して実行します。管理者権限は要りません。</p></li>
+    <li><h3>画面の案内に沿って設定する</h3><p>初めて開くと、5つのステップで声や配信サービス、読み方を設定できます。まず音を聞きたい時は、配信サービスを［あとで設定する］にします。</p></li>
+    <li><h3>3人のコメントを聞いてみる</h3><p>初期設定の最後に［完了して読み分けを聞く］を押します。</p><p>もう一度聞きたい時は、受信を始める前のタイムラインで［読み分けを聞いてみる］を押してください。</p><p><b>すでに配信中の場合は、見本の声も配信に入ります。</b></p></li>
+    <li><h3>自分の配信につなぐ</h3><p>「配信準備 ＞ コメント受信先」で、コメントを受け取る配信サービスを設定します。</p>
+      <ul><li>一緒に起動するソフトを選んだ方は、［ソフトを一括起動して受信開始］。</li><li>起動するソフトを選んでいない方、Windows標準の声だけで試す方は、［受信 開始］。</li></ul>
+      <p>配信を始める前に押しても大丈夫です。どちらのボタンでも、OBSの配信や録画は始まりません。</p></li>
+  </ol>
+  <p class="links"><a href="streamer.html#firstrun">画面を見ながら設定する</a><a href="streamer.html#preregister">よく来る人の声を決める</a></p>
+</div></section>
+
+<!-- 10 ダウンロード -->
+<section class="get" id="download"><div class="in getgrid">
+  <div>
+    <h2>読み分けちゃん2を、あなたの配信に。</h2>
+    <p class="lead"><b>本体は無料です。Windows標準の声だけで始められます。</b></p>
+    <p><b>許可された方以外は、使用禁止です。</b></p>
+    <p>製品の声や外部のAI・翻訳サービスを使う場合は、別に料金がかかることがあります。</p>
+    <p>動作ログはPCに保存し、自動で外部へ送りません。<a href="#info">情報の扱いと利用条件を確認する</a></p>
+    <div class="box">
+      <p class="ver">読み分けちゃん2　v2.42a</p>
+      <p>Windows 10・11（64bit）専用　／　約71MB</p>
+      <a class="go" href="https://github.com/mugonkun/yomiwakechan_v2/releases/latest">GitHubの配布ページを開く ↗</a>
+      <p>開いたページの <b>Assets</b> から、次のファイルを選んでください。<br><code>yomiwakechan2-setup-v2.42a.exe</code></p>
+      <p class="small">.NET 10 Desktop Runtimeが入っていない場合は、インストーラが導入します。</p>
+      <p class="small">ダウンロードにはGoogle Chromeをおすすめします。Microsoft Edgeでは、ダウンロードが止められることがあります。</p>
+    </div>
+  </div>
+  <div class="girl" aria-hidden="true"></div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <div class="alert" id="smartscreen">
+    <div>
+      <h3>Windowsの青い警告が出たら</h3>
+      <p>読み分けちゃん2には、Windowsが確認するコード署名の証明書を付けていないため、公式版でも警告が出ることがあります。</p>
+      <p><b>まず、このページから案内している公式の配布元で入手したファイルかどうかを確認してください。</b></p>
+      <p>「Windows によって PC が保護されました」と表示された場合の進み方です。</p>
+      <ol class="num"><li>［詳細情報］を押します。</li><li>表示された内容を確認し、実行する場合は［実行］を押します。</li></ol>
+      <p>入手元が分からないファイルは実行しないでください。</p>
+      <p>同梱のコメント取得プログラムを初めて起動する時にも、確認が出ることがあります。</p>
+      <p class="links"><a href="streamer.html#install">インストールの詳しい手順</a></p>
+    </div>
+    <div class="blue" role="img" aria-label="青い画面で押す所の図。1 詳細情報、2 実行"><b>Windows によって PC が保護されました</b><p><u>詳細情報</u><mark>1</mark></p><p class="run"><span>実行</span><mark>2</mark></p></div>
+  </div>
+  <div class="old" id="news">
+    <h3>以前の版をお使いの方へ</h3>
+    <p>アプリ内の［更新を確認］から更新できます。このボタンがない古い版をお使いの方は、上のインストーラで上書きしてください。<b>v2.38j以前から更新する時は、パッドと切替演出の設定だけ作り直しになります。</b></p>
+    <p class="links"><a href="history.html#updated">更新する前に読む</a><a href="history.html#whatsnew-v242">v2.42aの更新内容</a><a href="history.html">これまでの更新情報</a></p>
+  </div>
+</div></section>
+
+<!-- 11 情報・条件・困った時 -->
+<section class="sec alt" id="info"><div class="in">
+  <h2>コメントや声は、どこへ行きますか？</h2>
+  <ul class="keep info">
+    <li class="cols"><span>情報</span><span>保存・送信について</span></li>
+    <li><h4>リスナーの登録・設定・履歴</h4><p>お使いのPCに保存します。アンインストール後も残ります。</p></li>
+    <li><h4>動作ログ</h4><p>PCに保存します。自動では外部に送りません。</p></li>
+    <li><h4>更新の確認</h4><p>起動時に1回、新しい版があるか確認します。「ログ・更新・報告 ＞ バージョン情報」で［起動時に更新を確認する］を外すと止められます。更新そのものは手動です。</p></li>
+    <li><h4>配信の生ログ</h4><p>生ログに対応したコメント取得ツールでは、既定でPCに残します。「配信準備 ＞ コメント受信先」で［生ログを残す］を外すと、次にそのツールを起動した時から残しません。</p></li>
+    <li><h4>不具合の報告</h4><p>内容を確認し、［送信］を押した時に開発者へ送ります。生ログを添えると、リスナーのID・表示名・コメント本文も含まれます。</p></li>
+    <li><h4>マイクの音声認識</h4><p>声を文字にする処理はPCの中で行います。聞き取りのために音声を外部へ送りません。</p></li>
+    <li><h4>英訳</h4><p>既定の翻訳モデルはPCの中で動きます。外部の翻訳サービスを選ぶと、文字にした発話などをそのサービスへ送ります。</p></li>
+    <li><h4>AI連携</h4><p>外部のAIサービスを選ぶと、呼びかけたコメントの本文や配信者の呼びかけ、直近の会話などを接続先へ送ります。</p></li>
+  </ul>
+  <p style="margin-top:14px">AI連携を使う時は、アプリ内の説明を読み、送信する内容や料金の仕組みを確認してから同意してください。</p>
+  <p class="links"><a href="streamer.html#ai-notice">AI連携で送信する内容と料金について</a><a href="streamer.html#bugreport">不具合報告に含まれる情報について</a></p>
+
+  <div class="half" id="beta">
+    <div>
+      <h3>声や演出の利用条件は？</h3>
+      <p>お使いの読み上げソフトや声については、それぞれの提供元の利用条件をご確認ください。わんコメなどの連携先にも、それぞれ利用条件があります。</p>
+      <p>読み分けちゃん2本体の再配布は禁止しています。ご紹介の際は、このページのURLをお伝えください。</p>
+      <p>詳しい利用条件は、インストーラの利用規約と同梱の <code>license.txt</code> にあります。</p>
+    </div>
+  </div>
+
+  <div class="block" id="contact">
+    <h3>困った時は</h3>
+    <ul class="trouble">
+      <li><h4>声が出ない</h4>「ステータス」で、使いたい読み上げソフトが見つかっているか確認します。後から起動した場合は［ソフト再検出 ↻］で探し直せます。</li>
+      <li><h4>コメントが来ない</h4>タイムラインの配信サービスの行を確認します。読み分けちゃん2の「受信中」と、配信サービスへの接続状態は別々に表示されます。</li>
+      <li><h4>同じコメントを二度読む・二度表示する</h4>以前の読み上げの連携や、わんコメ側の配信サイトへの接続が残っていないか確認してください。</li>
+    </ul>
+    <p class="links"><a href="streamer.html#contact">配信者ガイドで調べる</a><a href="streamer.html#bugreport">不具合の報告方法</a></p>
+    <p>不具合やご要望は、読み分けちゃん2公式Xへのリプライ・DMでも受け付けています。</p>
+    <p class="links"><a href="https://x.com/yomiwakechan">公式Xで問い合わせる ↗</a></p>
+  </div>
+
+  <div class="block" id="author">
+    <h3>読み分けちゃん2について</h3>
+    <p>作者が自分の配信で4年間使ってきた初代をもとに、リスナーからの提案を取り入れながら、全面的に作り直したアプリです。</p>
+    <p class="links"><a href="about.html">開発の背景を読む</a></p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <b>読み分けちゃん2</b>
+  <nav aria-label="全部のページ"><a href="features.html">できること</a><a href="streamer.html">配信者ガイド</a><a href="song.html">歌の書き方</a><a href="history.html">更新情報</a><a href="about.html">このアプリについて</a><a href="https://x.com/yomiwakechan">お問い合わせ</a></nav>
+  <button class="copy" type="button">このページのURLをコピー</button><p class="said" role="status"></p>
+</div></footer>
+
 <script>
-/* スマホで「あとで PC で見る」：公式の URL を写す（写せない時は URL の字を見せる） */
-(function () {
-  var b = document.getElementById('copy-url'), t = document.querySelector('.copy-url-text');
-  if (!b || !t) return;
-  b.addEventListener('click', function () {
-    var url = t.textContent;
-    function show() { t.hidden = false; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { b.textContent = 'コピーしました'; }, show);
-    } else { show(); }
+{
+  /* 声の見本。帯ごとに、押した所から・一時停止・続きから・もう一度 */
+  const au = document.getElementById('au'), play = document.getElementById('hear'), hint = document.getElementById('hint');
+  const bands = document.getElementById('bands'), rows = [...bands.children];
+  const cue = [0, 3.08, 7.1, 10.8], end = [2.75, 6.7, 10.45, 13.65];
+  const SAY = {
+    before: '最初と最後の声を、聞き比べてみてください。',
+    during: 'コメントを押すと、そこから聞けます。',
+    done: '最初に来たゆずさんが、今度は初見さんを迎えてくれました。'
+  };
+  let state = 'before', raf = 0, seekTo = null;   /* before / play / pause / done / error */
+  const now = () => { const t = seekTo ?? au.currentTime; let n = 0; cue.forEach((c, i) => { if (t >= c - .02) n = i; }); return n; };
+  const paint = () => {
+    const live = state === 'play' || state === 'pause', n = now(), t = seekTo ?? au.currentTime;
+    bands.classList.toggle('playing', live);
+    rows.forEach((r, i) => {
+      const on = live && i === n;
+      r.classList.toggle('on', on);
+      r.style.setProperty('--p', on ? Math.min(1, Math.max(0, (t - cue[i]) / (end[i] - cue[i]))) : 0);
+      r.querySelector('.mark').textContent = on && state === 'play' ? 'Ⅱ' : '▶';
+    });
+  };
+  const loop = () => { paint(); raf = requestAnimationFrame(loop); };
+  const set = s => {
+    state = s;
+    cancelAnimationFrame(raf);
+    play.textContent = { before: '▶ 声を聞く（14秒）', play: 'Ⅱ 一時停止', pause: '▶ 続きから聞く', done: '↻ もう一度聞く', error: '▶ 声を聞く（14秒）' }[s];
+    const words = s === 'before' ? SAY.before : s === 'done' ? SAY.done : SAY.during;
+    if (s === 'error') {
+      const a = document.createElement('a');
+      a.href = au.getAttribute('src'); a.textContent = '音声を直接開く';
+      hint.replaceChildren('声の見本を再生できませんでした。', a);
+    } else if (hint.textContent !== words) hint.textContent = words;
+    if (s === 'play') loop(); else paint();
+  };
+  const start = at => {
+    if (at != null) { seekTo = at; au.currentTime = at; }
+    au.play().catch(e => { if (e.name !== 'AbortError') { seekTo = null; set('error'); } });
+  };
+  for (const e of ['seeked', 'playing']) au.addEventListener(e, () => { seekTo = null; });
+  au.addEventListener('play', () => set('play'));
+  au.addEventListener('pause', () => { if (!au.ended) set('pause'); });
+  au.addEventListener('ended', () => { seekTo = null; set('done'); });
+  play.addEventListener('click', () => {
+    if (state === 'play') au.pause(); else start(state === 'pause' ? null : 0);
   });
-})();
+  rows.forEach((r, i) => r.firstElementChild.addEventListener('click', () => {
+    const here = (state === 'play' || state === 'pause') && now() === i;
+    if (here && state === 'play') au.pause(); else start(here ? null : cue[i]);
+  }));
+
+  /* パッド：4 つの演出を 1 本の動画にまとめてある（1 つ 3 秒）。押すまで読み込まない */
+  const fx = document.getElementById('fx'), box = document.getElementById('screen');
+  const pads = [...document.querySelectorAll('#pads button')];
+  let stopAt = 0, turn = 0;
+  const watch = id => {
+    if (id !== turn) return;
+    if (fx.currentTime >= stopAt || fx.ended) { fx.pause(); box.classList.remove('run'); }
+    else requestAnimationFrame(() => watch(id));
+  };
+  pads.forEach(b => b.addEventListener('click', () => {
+    const id = ++turn, from = b.dataset.i * 3;
+    fx.pause(); box.classList.remove('run');
+    pads.forEach(x => x.setAttribute('aria-pressed', x === b));
+    box.style.backgroundImage = b.style.backgroundImage;
+    const go = () => {
+      if (id !== turn) return;
+      fx.addEventListener('seeked', () => {
+        if (id !== turn) return;
+        stopAt = from + 2.45;
+        fx.play().then(() => { if (id === turn) { box.classList.add('run'); watch(id); } }).catch(() => {});
+      }, { once: true });
+      fx.currentTime = from + .02;
+    };
+    if (!fx.src) { fx.src = fx.dataset.src; fx.preload = 'auto'; fx.load(); }
+    if (fx.readyState >= 1) go(); else fx.addEventListener('loadedmetadata', go, { once: true });
+  }));
+
+  /* 狭い窓のメニュー */
+  const menu = document.getElementById('menu'), nav = document.getElementById('nav');
+  const open = v => { nav.classList.toggle('open', v); menu.setAttribute('aria-expanded', v); };
+  menu.addEventListener('click', () => open(!nav.classList.contains('open')));
+  nav.addEventListener('click', () => open(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { open(false); menu.focus(); } });
+
+  /* URL を写す（写せない時は URL の字を見せる） */
+  const url = 'https://mugonkun.github.io/yomiwakechan_v2/';
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const out = b.nextElementSibling;
+    try { await navigator.clipboard.writeText(url); out.textContent = 'コピーしました。PCのブラウザで開いてください。'; }
+    catch { out.textContent = url; }
+  }));
+
+  /* 畳みの中への直リンクは、開いてから見せる */
+  const reveal = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
+  addEventListener('hashchange', reveal); reveal();
+}
 </script>
 </body>
 </html>
