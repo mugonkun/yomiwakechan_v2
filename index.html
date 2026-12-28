@@ -122,6 +122,10 @@ h1{font-size:clamp(34px,4.4vw,64px);line-height:1.2;letter-spacing:-.02em}
 .wait-shot{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;border:2px dashed var(--soft);border-radius:6px;color:var(--soft);font-size:15px;padding:20px}
 .shot{display:block;overflow:hidden;border-radius:6px;box-shadow:0 0 0 1px var(--rule);background:#f3f4f6}
 .shot img{display:block;max-width:none}
+.collabs{display:flex;flex-wrap:wrap;gap:12px 22px;margin:14px 0}
+.collab{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:inherit}
+.collab img{width:48px;height:48px;border-radius:50%;display:block}
+.collab:hover span{text-decoration:underline}
 .fine{font-size:15px;color:var(--soft);margin-top:36px}
 .fine p+p{margin-top:.5em}
 
@@ -625,7 +629,10 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
   <div class="block" id="author">
     <h3>読み分けちゃん2について</h3>
     <p>作者が自分の配信で4年間使ってきた初代をもとに、リスナーからの提案を取り入れながら、全面的に作り直したアプリです。</p>
-    <p class="links"><a href="about.html">開発の背景を読む</a></p>
+    <p>ツイキャスの配信を中心に開発し、いまも発展中です。</p>
+    <p style="margin-top:18px"><b>テスト協力者のみなさん</b></p>
+    <div class="collabs"><a class="collab" href="https://twitcasting.tv/c:8973150" target="_blank" rel="noopener"><img src="assets/collab-panaki.jpg" alt="" width="64" height="64" loading="lazy"><span>ぱなき さん</span></a><a class="collab" href="https://twitcasting.tv/allgetdawn" target="_blank" rel="noopener"><img src="assets/collab-nicecalorie.jpg" alt="" width="64" height="64" loading="lazy"><span>ナイスカロリー さん</span></a><a class="collab" href="https://twitcasting.tv/komaneko_4696" target="_blank" rel="noopener"><img src="assets/collab-komaneko.jpg" alt="" width="64" height="64" loading="lazy"><span>ᓚᘏᗢ 狛猫 ᗢᘏᓗ さん</span></a></div>
+    <p class="links"><a href="about.html#thanks">開発の背景と謝辞を読む</a></p>
   </div>
 </div></section>
 </main>
