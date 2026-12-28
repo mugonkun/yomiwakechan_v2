@@ -3,24 +3,26 @@
 配信のコメントを、複数の声で読み分けて読み上げるツールです。
 ツイキャス・YouTube・ニコニコ生放送・Twitch・ふわっち・ミクチャ・Kick・ミラティブのコメント取得に対応しています。
 
-**最新版は v2.30 です（2026-12-22 公開）。**
+**最新版は v2.42a です（2026-12-28 公開）。Windows 専用です。**
 
 ## ご案内（説明書）
 
 - **[ご案内ページ](https://mugonkun.github.io/yomiwakechan_v2/)** ← まずはこちら
-  - [配信者向けガイド](https://mugonkun.github.io/yomiwakechan_v2/streamer.html)（インストール〜最初の配信まで・わんコメ連携・AI連携・音声認識）
+  - [配信者向けガイド](https://mugonkun.github.io/yomiwakechan_v2/streamer.html)（インストール〜最初の配信まで・OBS・わんコメ連携・AI連携・音声認識・英訳）
   - [お歌記法ガイド](https://mugonkun.github.io/yomiwakechan_v2/song.html#basic)（記法はリスナー向け・歌わせるだけならインストール不要／[手元で歌わせる手順](https://mugonkun.github.io/yomiwakechan_v2/song.html#setup)も）
 
 ## ダウンロード
 
 - **[最新版インストーラ（Releases）](https://github.com/mugonkun/yomiwakechan_v2/releases/latest)**
-  … 最新版 **v2.30**（2026-12-22 公開）
-- **[v2.30 の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v230)**（画面の並びを一番上の 8 つの入口にまとめた〔機能は削っていない・設定はそのまま〕／OBS の設定は「機能・連携 ＞ OBS連携」の 1 ページに・［接続を試す］／［再スキャン］は［ソフト再検出 ↻］と［OBS ↻］に／わんコメへ短い発話を送らない〔既定オン〕／VOICEVOX 0.26 系の不具合の直し）
+  … 最新版 **v2.42a**（2026-12-28 公開）
+- **[v2.42a の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v242)**（即時型のパッドで、文や声を替えた後に前の声が鳴る不具合の直し／「一緒に起動するソフト」の名前の変更／狭い窓での見え方の直し ほか）
+- **[v2.41 の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v241)**（**v2.38j 以前の版から更新すると、前のパッドと切替演出の設定は引き継がれません**〔作り直しになります・前の設定は残してあります〕／OBS のシーンの切り替えと演出が 1 つのページ「OBS演出・切替」に／自動リアクションと設定の画面の整理／OBS の配信と録画のスイッチ／ツイキャスのブラウザ版でテロップの更新とコメントの投稿）
+- **[v2.31〜v2.38j で入った主な物](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v231-v238j)**・**[v2.30 の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v230)**
 - **[v2.25h〜v2.27 で入った主な物](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v225h-v227)**（切替演出・聞き取りと英訳・字幕・受信できないときの知らせほか）
 - **[過去の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#history)**（v2.25g 以前）
   - irodori-TTS-for-yomiwakechan の配布ページ：https://mugonkun.github.io/irodori-tts-for-yomiwakechan/
-  以前の版からのアップデートは上書きインストールで、**設定はそのまま引き継がれます**。
-- 対応 OS：Windows 10 / 11（64bit）
+  以前の版からのアップデートは上書きインストールで、**設定は引き継がれます**（v2.38j 以前の版から更新する時は、パッドと切替演出の設定だけは引き継がれません）。
+- 対応 OS：Windows 10 / 11（64bit）。Windows 専用です（画面も、最初から使える声も、Windows の仕組みを使っているため）
 - 初回起動時に Windows の警告（SmartScreen）が表示されます。手順は
   [案内ページ](https://mugonkun.github.io/yomiwakechan_v2/#smartscreen)をご覧ください。
 - **本ソフトの再配布は禁止しています。** 紹介の際はこのページの URL をお伝えください。
