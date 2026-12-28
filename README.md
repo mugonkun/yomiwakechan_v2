@@ -3,7 +3,7 @@
 配信のコメントを、複数の声で読み分けて読み上げるツールです。
 ツイキャス・YouTube・ニコニコ生放送・Twitch・ふわっち・ミクチャ・Kick・ミラティブのコメント取得に対応しています。
 
-**最新版は v2.42a です（2026-12-28 公開）。Windows 専用です。**
+**最新版は v2.42c です（2026-12-29 公開）。Windows 専用です。**
 
 ## ご案内（説明書）
 
@@ -14,7 +14,8 @@
 ## ダウンロード
 
 - **[最新版インストーラ（Releases）](https://github.com/mugonkun/yomiwakechan_v2/releases/latest)**
-  … 最新版 **v2.42a**（2026-12-28 公開）
+  … 最新版 **v2.42c**（2026-12-29 公開）
+- **[v2.42c の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v242c)**（タイムラインのパッドの帯をマウスで動かせる／同梱のツイキャス（ブラウザ版）フィーダーの更新）
 - **[v2.42a の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v242)**（即時型のパッドで、文や声を替えた後に前の声が鳴る不具合の直し／「一緒に起動するソフト」の名前の変更／狭い窓での見え方の直し ほか）
 - **[v2.41 の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v241)**（**v2.38j 以前の版から更新すると、前のパッドと切替演出の設定は引き継がれません**〔作り直しになります・前の設定は残してあります〕／OBS のシーンの切り替えと演出が 1 つのページ「OBS演出・切替」に／自動リアクションと設定の画面の整理／OBS の配信と録画のスイッチ／ツイキャスのブラウザ版でテロップの更新とコメントの投稿）
 - **[v2.31〜v2.38j で入った主な物](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v231-v238j)**・**[v2.30 の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v230)**
