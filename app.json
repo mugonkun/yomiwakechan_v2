@@ -7,9 +7,9 @@
     "note": "不具合報告の送り先（開発者の Discord・専用チャンネル・中継経由）"
   },
   "v": 1,
-  "version": "v2.42a",
-  "builtAt": "2026-12-28T09:03:54Z",
-  "sha256": "623838202151fd04155b098e9f5cdb8ad04d31f4bfac35924b1431f8458f2290",
-  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.42a/yomiwakechan2-setup-v2.42a.exe",
-  "note": "【ご注意】即時型のパッドで VOICEROID2・CeVIO・棒読みちゃんの声を使っていると、更新の後は押せなくなります。配信の前に「パッド」のページを確認し、キュー型にするか、保存できる声を選んでください。\n即時型のパッドで、文や声を替えた後に前の声が鳴る不具合を直しました。ツイキャスのブラウザ版で、テロップの更新とコメントの投稿ができます。OBS の録画のスイッチは 0.2 秒押し続けるだけになりました。「OBS演出・切替」の絵に、動画も選べるようになりました。\nv2.38j 以前から更新する場合、前のパッドと切替演出の設定は引き継がれません（v2.41 からの更新では、そのまま使えます）。"
+  "version": "v2.42c",
+  "builtAt": "2026-12-28T20:34:34Z",
+  "sha256": "b97682c22fc683355662059c2fdd80206c940dc234b7340c803b2d33583d34e3",
+  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.42c/yomiwakechan2-setup-v2.42c.exe",
+  "note": "タイムラインのパッドの帯を、マウスで好きな所へ動かせるようになりました（帯の半透明の所を引きます）。\nツイキャス（ブラウザ版）のフィーダーを更新しました（テロップを消した時の反映）。"
 }
