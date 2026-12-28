@@ -126,6 +126,15 @@ h1{font-size:clamp(34px,4.4vw,64px);line-height:1.2;letter-spacing:-.02em}
 .collab{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:inherit}
 .collab img{width:48px;height:48px;border-radius:50%;display:block}
 .collab:hover span{text-decoration:underline}
+.casters{list-style:none;padding:0}
+.caster{background:var(--bg);border-radius:8px;padding:20px;box-shadow:0 0 0 1px var(--rule)}
+.who2{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.who2 img{width:64px;height:64px;border-radius:50%;display:block}
+.who2 h3{margin:0;font-size:20px}
+.who2 small{color:var(--soft)}
+.live{margin:14px 0 10px}
+.live iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;background:#000}
+@media (max-width:900px){.casters{grid-template-columns:1fr}}
 .fine{font-size:15px;color:var(--soft);margin-top:36px}
 .fine p+p{margin-top:.5em}
 
@@ -326,6 +335,28 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
     <button class="copy" type="button">URLをコピーしてPCで見る</button><p class="said" role="status"></p>
   </div></div>
 </section>
+
+<!-- 使っている配信者 -->
+<section class="sec alt" id="streamers"><div class="in">
+  <h2>配信で、こう使われています。</h2>
+  <p class="lead">読み分けちゃん2を、自分の配信で使っている配信者のみなさんです。配信中なら、声の読み分けをその場で聞けます。</p>
+  <ul class="three casters">
+    <li class="caster"><div class="who2"><img src="assets/collab-panaki.jpg" alt="" width="64" height="64" loading="lazy"><div><h3>ぱなき さん</h3><small>ツイキャス</small></div></div>
+      <p>自動リアクション（シャウト）をはじめ、たくさんの機能を発案。今では作者よりも使いこなしている、読み分けちゃん2のマイスターです。</p>
+      <div class="live" data-user="c:8973150"><button class="go" type="button">▶ 配信をのぞいてみる</button></div>
+      <p class="links"><a href="https://twitcasting.tv/c:8973150" target="_blank" rel="noopener">ツイキャスのページを開く ↗</a></p></li>
+    <li class="caster"><div class="who2"><img src="assets/collab-nicecalorie.jpg" alt="" width="64" height="64" loading="lazy"><div><h3>ナイスカロリー さん</h3><small>ツイキャス</small></div></div>
+      <p>自分の配信で使いながら、気づいたことを伝えてくれています。</p>
+      <div class="live" data-user="allgetdawn"><button class="go" type="button">▶ 配信をのぞいてみる</button></div>
+      <p class="links"><a href="https://twitcasting.tv/allgetdawn" target="_blank" rel="noopener">ツイキャスのページを開く ↗</a></p></li>
+    <li class="caster"><div class="who2"><img src="assets/collab-komaneko.jpg" alt="" width="64" height="64" loading="lazy"><div><h3>ᓚᘏᗢ 狛猫 ᗢᘏᓗ さん</h3><small>ツイキャス</small></div></div>
+      <p>自分の配信で使いながら、気づいたことを伝えてくれています。</p>
+      <div class="live" data-user="komaneko_4696"><button class="go" type="button">▶ 配信をのぞいてみる</button></div>
+      <p class="links"><a href="https://twitcasting.tv/komaneko_4696" target="_blank" rel="noopener">ツイキャスのページを開く ↗</a></p></li>
+  </ul>
+  <p class="cap">［配信をのぞいてみる］を押すと、ツイキャスのプレイヤーをこのページに読み込みます（最初は音を消してあります）。配信していない時は、プレイヤーに配信していない旨が出ます。</p>
+  <p>読み分けちゃん2は、ツイキャスの配信を中心に開発し、いまも発展中です。</p>
+</div></section>
 
 <!-- 3 配信サイト -->
 <section class="sec" id="sites"><div class="in sites">
@@ -629,9 +660,7 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
   <div class="block" id="author">
     <h3>読み分けちゃん2について</h3>
     <p>作者が自分の配信で4年間使ってきた初代をもとに、リスナーからの提案を取り入れながら、全面的に作り直したアプリです。</p>
-    <p>ツイキャスの配信を中心に開発し、いまも発展中です。</p>
-    <p style="margin-top:18px"><b>テスト協力者のみなさん</b></p>
-    <div class="collabs"><a class="collab" href="https://twitcasting.tv/c:8973150" target="_blank" rel="noopener"><img src="assets/collab-panaki.jpg" alt="" width="64" height="64" loading="lazy"><span>ぱなき さん</span></a><a class="collab" href="https://twitcasting.tv/allgetdawn" target="_blank" rel="noopener"><img src="assets/collab-nicecalorie.jpg" alt="" width="64" height="64" loading="lazy"><span>ナイスカロリー さん</span></a><a class="collab" href="https://twitcasting.tv/komaneko_4696" target="_blank" rel="noopener"><img src="assets/collab-komaneko.jpg" alt="" width="64" height="64" loading="lazy"><span>ᓚᘏᗢ 狛猫 ᗢᘏᓗ さん</span></a></div>
+    <p>ツイキャスの配信を中心に開発し、いまも発展中です。<a href="#streamers">使っている配信者のみなさん</a>と一緒に育てています。</p>
     <p class="links"><a href="about.html#thanks">開発の背景と謝辞を読む</a></p>
   </div>
 </div></section>
@@ -741,6 +770,15 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
   const reveal = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; };
   addEventListener('hashchange', reveal); reveal();
 }
+</script>
+<script>
+/* 押した時だけ、ツイキャスのプレイヤーを読み込む */
+document.querySelectorAll(".live button").forEach(b => b.addEventListener("click", () => {
+  const box = b.parentElement, f = document.createElement("iframe");
+  f.src = "https://twitcasting.tv/" + box.dataset.user + "/embeddedplayer/live?auto_play=true&default_mute=true";
+  f.allow = "autoplay; fullscreen"; f.title = "ツイキャスの配信";
+  box.replaceChildren(f);
+}));
 </script>
 </body>
 </html>
