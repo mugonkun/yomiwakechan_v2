@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>更新情報 — 読み分けちゃん2 v2.42d</title>
-<meta name="description" content="読み分けちゃん2 の更新情報（v2.42d に更新する方へ・引っ越し先・過去の更新内容）">
+<title>更新情報 — 読み分けちゃん2 v2.43</title>
+<meta name="description" content="読み分けちゃん2 の更新情報（v2.43 に更新する方へ・引っ越し先・過去の更新内容）">
 <link rel="icon" href="assets/mascot.jpg">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -27,13 +27,13 @@
 
 <header class="page-head">
   <h1>更新情報</h1>
-  <p class="tagline">いまの版は v2.42d（2026-12-29 公開）です。</p>
+  <p class="tagline">いまの版は v2.43（2026-12-30 公開）です。</p>
 </header>
 
-<p class="soft"><small>このページの中：<a href="#updated">v2.42d に更新する方へ</a>・<a href="#check-after-update">動きが変わる所</a>・<a href="#moving">引っ越し先</a>・<a href="#whatsnew-v242d">v2.42d の更新内容</a>・<a href="#whatsnew-v242c">v2.42c の更新内容</a>・<a href="#whatsnew-v242">v2.42a の更新内容</a>・<a href="#whatsnew-v241">v2.41</a>・<a href="#whatsnew-v231-v238j">v2.31〜v2.38j</a>・<a href="#whatsnew-v230">v2.30</a>・<a href="#whatsnew-v225h-v227">v2.25h〜v2.27</a>・<a href="#history">過去の更新内容</a></small></p>
+<p class="soft"><small>このページの中：<a href="#updated">v2.43 に更新する方へ</a>・<a href="#check-after-update">動きが変わる所</a>・<a href="#moving">引っ越し先</a>・<a href="#whatsnew-v243">v2.43 の更新内容</a>・<a href="#whatsnew-v242d">v2.42d の更新内容</a>・<a href="#whatsnew-v242c">v2.42c の更新内容</a>・<a href="#whatsnew-v242">v2.42a の更新内容</a>・<a href="#whatsnew-v241">v2.41</a>・<a href="#whatsnew-v231-v238j">v2.31〜v2.38j</a>・<a href="#whatsnew-v230">v2.30</a>・<a href="#whatsnew-v225h-v227">v2.25h〜v2.27</a>・<a href="#history">過去の更新内容</a></small></p>
 
 <!-- ============================================================ -->
-<h2 id="updated">v2.42d に更新する方へ</h2>
+<h2 id="updated">v2.43 に更新する方へ</h2>
 
 <div class="warn" id="not-carried-over">
   <span class="warn-title">⚠ v2.38j 以前の版から更新する方へ：前のパッドと切替演出の設定は引き継がれません（作り直しになります）</span>
@@ -48,6 +48,13 @@
 
 <div class="note change-box" id="check-after-update">
   <span class="note-title">更新後に動きと見た目が変わる所</span>
+  <p><b>v2.43 で変わる所</b></p>
+  <ul>
+  <li>irodori-TTS-for-yomiwakechan の声の説明の欄が、「人物像」と「演技指示」の 2 つになりました。今までの文は、そのまま人物像に入っています。演技指示が空の声は、今までと同じ声です</li>
+  <li>配信サービスの行の受信のボタンと、2 段目の受信のランプが、少し小さくなりました。「対象」は値だけを出します（長い時は先頭で切り、全文は吹き出しに出ます）</li>
+  <li>人物像の欄は、長い文でも高さが変わらなくなりました（入り切らない時は縦のスクロールの棒が出ます）</li>
+  <li>今までお使いの方の設定に、見本は足しません（見本が入るのは、新しく導入した PC だけです）</li>
+  </ul>
   <p><b>v2.42d で変わる所</b></p>
   <ul>
   <li>自動リアクションの試し読みの「回数」が、設定した件数になりました（今までは、いつも 10 でした）。本番の読み上げは変わりません</li>
@@ -152,6 +159,33 @@
 </details>
 
 <!-- ============================================================ -->
+<h2 id="whatsnew-v243">v2.43 の更新内容（2026-12-30）</h2>
+
+<p>v2.42d からの更新です。設定はそのまま使えます。初めて使う方の最初の一歩と、irodori-TTS-for-yomiwakechan の声の設定を直しました。</p>
+
+<p><b>初めて使う方へ</b></p>
+<ul>
+  <li><b>見本を最初から用意します。</b>パッド「見本・お水」、自動リアクション「見本・初めてのご挨拶」「見本・おみくじ」、声コマンドのタグ「ひそひそ」です。自動リアクションは無効で入るので、有効にすると動きます。今までお使いの方の設定には、何も足しません。</li>
+  <li>初期設定で、irodori-TTS-for-yomiwakechan が入っている PC では、VOICEVOX と一緒に最初から✓が入ります。</li>
+  <li><b>［完了］の後、irodori-TTS の初めての準備（声のデータのダウンロード）を、同じ窓で待ちます。</b>何を待っているかと、割合・残りの見込みが出ます。［待たずに始める］はいつでも押せます（その時の見本の声は、後から自動では替わりません）。</li>
+  <li>使えるのが Windows の声だけの時、選んでいない声には日本語の話者を先に当てます。</li>
+</ul>
+
+<p><b>irodori-TTS-for-yomiwakechan の声</b></p>
+<ul>
+  <li><b>声の説明の欄が「人物像」と「演技指示」の 2 つになりました。</b>今までの文は、そのまま人物像に入っています。演技指示が空の声は、今までと同じ声です。</li>
+  <li>irodori-TTS-for-yomiwakechan の動かし方「CPU（高速）」に対応しました（irodori-TTS-for-yomiwakechan v2.2.1 以降）。</li>
+  <li>irodori の動かし方を替えた時に、前の動かし方で作り置いた声を鳴らさなくなりました。</li>
+  <li>今の動かし方で使われない設定は、薄く出ます。［声の詳しい調整］の見出しの行に、今の動かし方が出ます。</li>
+</ul>
+
+<p><b>設定の画面と主画面</b></p>
+<ul>
+  <li><b>［試し読み］のボタンが、今の様子を言います</b>（作成中… → 再生中…）。鳴らせなかった時も、ボタンに出ます。</li>
+  <li>人物像・演技指示の欄は、長い文の時に縦のスクロールの棒が出ます。</li>
+  <li><b>配信サービスの行が、幅 1280 の窓でも 1 行に収まります。</b>受信のボタンは少し小さくなり、「対象」は値だけを出します。</li>
+</ul>
+
 <h2 id="whatsnew-v242d">v2.42d の更新内容（2026-12-29）</h2>
 
 <p>v2.42c からの更新です。設定はそのまま使えます。自動リアクションの設定の、小さい直しです。</p>
@@ -933,7 +967,7 @@ v2.18a（09-24）・v2.18b（09-27）で入った追加・変更です。
   <p>作者（本ソフトの権利者）：X アカウント <a href="https://x.com/mugonkun">@mugonkun</a> の所有者</p>
   <p>公式配布ページ：<a href="https://github.com/mugonkun/yomiwakechan_v2">github.com/mugonkun/yomiwakechan_v2</a></p>
   <p>最新情報：X <a href="https://x.com/yomiwakechan">@yomiwakechan</a></p>
-  <p>読み分けちゃん2 v2.42d</p>
+  <p>読み分けちゃん2 v2.43</p>
 </footer>
 
 </div>
