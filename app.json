@@ -7,9 +7,9 @@
     "note": "不具合報告の送り先（開発者の Discord・専用チャンネル・中継経由）"
   },
   "v": 1,
-  "version": "v2.42c",
-  "builtAt": "2026-12-28T20:34:34Z",
-  "sha256": "b97682c22fc683355662059c2fdd80206c940dc234b7340c803b2d33583d34e3",
-  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.42c/yomiwakechan2-setup-v2.42c.exe",
-  "note": "タイムラインのパッドの帯を、マウスで好きな所へ動かせるようになりました（帯の半透明の所を引きます）。\nツイキャス（ブラウザ版）のフィーダーを更新しました（テロップを消した時の反映）。"
+  "version": "v2.42d",
+  "builtAt": "2026-12-29T08:59:19Z",
+  "sha256": "132875329e996f4742757e05e0566065bcc59f5b2965ae53b112b899ec9197eb",
+  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.42d/yomiwakechan2-setup-v2.42d.exe",
+  "note": "自動リアクションの試し読みの「回数」が、設定した件数になりました。\n［追加］を押すと、そのまま名前を打てます。"
 }
