@@ -7,9 +7,9 @@
     "note": "不具合報告の送り先（開発者の Discord・専用チャンネル・中継経由）"
   },
   "v": 1,
-  "version": "v2.42d",
-  "builtAt": "2026-12-29T08:59:19Z",
-  "sha256": "132875329e996f4742757e05e0566065bcc59f5b2965ae53b112b899ec9197eb",
-  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.42d/yomiwakechan2-setup-v2.42d.exe",
-  "note": "自動リアクションの試し読みの「回数」が、設定した件数になりました。\n［追加］を押すと、そのまま名前を打てます。"
+  "version": "v2.43",
+  "builtAt": "2026-12-29T22:21:06Z",
+  "sha256": "22fee109bd7d8546272e1d30175a690626cb23b72b9d94b5d8572549c5ed9c60",
+  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.43/yomiwakechan2-setup-v2.43.exe",
+  "note": "初めて使う方に、見本（パッド・自動リアクション・声コマンド）を最初から用意するようにしました。\nirodori-TTS-for-yomiwakechan の声の説明を「人物像」と「演技指示」に分けました。\n配信サービスの行が、幅 1280 の窓でも 1 行に収まります。"
 }
