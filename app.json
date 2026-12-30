@@ -7,9 +7,9 @@
     "note": "不具合報告の送り先（開発者の Discord・専用チャンネル・中継経由）"
   },
   "v": 1,
-  "version": "v2.43a",
-  "builtAt": "2026-12-30T17:44:45Z",
-  "sha256": "335d35612f640d2a4ef2efef4e9ee4b80a82326460855540f928679909453c5b",
-  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.43a/yomiwakechan2-setup-v2.43a.exe",
-  "note": "OBS の配信と録画のスイッチを出すかを、「OBS連携」のページの✓で決められるようになりました（今まで出ていた方は、出たままです）。\n初期設定のログイン画面と、吹き出しの説明を分かりやすくしました。"
+  "version": "v2.43b",
+  "builtAt": "2026-12-30T18:33:29Z",
+  "sha256": "0d9f31063e657e7f0a4586e196d60834cb428da4a973097f18563c5b1f006eb2",
+  "installerUrl": "https://github.com/mugonkun/yomiwakechan_v2/releases/download/v2.43b/yomiwakechan2-setup-v2.43b.exe",
+  "note": "ツイキャスの配信者 ID を「@」付きで入れても、受信できるようになりました。\nコメント取得ツールのログイン画面に、済んだ事の知らせと［閉じる］のボタンが付きました。"
 }
