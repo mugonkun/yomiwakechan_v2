@@ -3,7 +3,7 @@
 配信のコメントを、複数の声で読み分けて読み上げるツールです。
 ツイキャス・YouTube・ニコニコ生放送・Twitch・ふわっち・ミクチャ・Kick・ミラティブのコメント取得に対応しています。
 
-**最新版は v2.43 です（2026-12-30 公開）。Windows 専用です。**
+**最新版は v2.43a です（2026-12-31 公開）。Windows 専用です。**
 
 ## ご案内（説明書）
 
@@ -14,7 +14,8 @@
 ## ダウンロード
 
 - **[最新版インストーラ（Releases）](https://github.com/mugonkun/yomiwakechan_v2/releases/latest)**
-  … 最新版 **v2.43**（2026-12-30 公開）
+  … 最新版 **v2.43a**（2026-12-31 公開）
+- **[v2.43a の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v243a)**（OBS の配信と録画のスイッチを出すかを、専用の✓で決める／初期設定のログイン画面と、吹き出しの説明の直し）
 - **[v2.43 の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v243)**（初めて使う方の見本・irodori-TTS-for-yomiwakechan の声の「人物像」と「演技指示」・配信サービスの行）
 - **[v2.42d の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v242d)**（自動リアクションの設定の小さい直し）
 - **[v2.42c の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v242c)**（タイムラインのパッドの帯をマウスで動かせる／同梱のツイキャス（ブラウザ版）フィーダーの更新）
