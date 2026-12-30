@@ -23,10 +23,10 @@
 - **[v2.31〜v2.38j で入った主な物](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v231-v238j)**・**[v2.30 の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v230)**
 - **[v2.25h〜v2.27 で入った主な物](https://mugonkun.github.io/yomiwakechan_v2/history.html#whatsnew-v225h-v227)**（切替演出・聞き取りと英訳・字幕・受信できないときの知らせほか）
 - **[過去の更新内容](https://mugonkun.github.io/yomiwakechan_v2/history.html#history)**（v2.25g 以前）
-  - irodori-TTS-for-yomiwakechan の配布ページ：https://mugonkun.github.io/irodori-tts-for-yomiwakechan/
-  以前の版からのアップデートは上書きインストールで、**設定は引き継がれます**（v2.38j 以前の版から更新する時は、パッドと切替演出の設定だけは引き継がれません）。
+- irodori-TTS-for-yomiwakechan の配布ページ：https://mugonkun.github.io/irodori-tts-for-yomiwakechan/
+- 以前の版からのアップデートは上書きインストールで、**設定は引き継がれます**（v2.38j 以前の版から更新する時は、パッドと切替演出の設定だけは引き継がれません）。
 - 対応 OS：Windows 10 / 11（64bit）。Windows 専用です（画面も、最初から使える声も、Windows の仕組みを使っているため）
-- 初回起動時に Windows の警告（SmartScreen）が表示されます。手順は
+- インストーラの実行時に Windows の警告（SmartScreen）が出ることがあります。手順は
   [案内ページ](https://mugonkun.github.io/yomiwakechan_v2/#smartscreen)をご覧ください。
 - **本ソフトの再配布は禁止しています。** 紹介の際はこのページの URL をお伝えください。
   公式配布ページ以外から入手したファイルは実行しないでください。

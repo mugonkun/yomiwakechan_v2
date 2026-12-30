@@ -584,6 +584,7 @@ details.fgroup > summary .count { font-weight: 400; font-size: .85rem; color: va
 @media (min-width: 861px) {
   .group-shot { float: right; width: 300px; margin: 0 0 12px 20px; }
   .group-shot img { max-width: 100%; }
+  .group-shot + .group-shot { clear: right; }
   details.fgroup::after { content: ""; display: block; clear: both; }
 }
 
