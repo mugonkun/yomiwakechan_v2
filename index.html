@@ -408,7 +408,7 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
     </figure>
   </div>
   <div class="fine">
-    <p>製品の声を使うには、各製品のライセンスが必要です。irodori系はGPUを推奨しています。</p>
+    <p>製品の声を使うには、各製品のライセンスが必要です。irodori系はGPUを推奨しています（irodori-TTS-for-yomiwakechanは、GPUが無いPCでも<a href="https://mugonkun.github.io/irodori-tts-for-yomiwakechan/#cpu-fast">「CPU（高速）」</a>で使えます）。</p>
     <p>VOICEPEAKは発話ごとに数秒の待ちが生じるため、配信用に新しく購入することはおすすめしていません。</p>
     <p class="links"><a href="streamer.html#install">声を増やすには</a><a href="streamer.html#irodori">irodori系の声を使うには</a></p>
   </div>
@@ -422,8 +422,8 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
     <li><h3>棒読みちゃん</h3><p><small>そのまま使えるもの</small>今までに登録した辞書。棒読みちゃんの声も選べます。</p><p><small>替える所</small>声・速さ・高さ・音量は読み分けちゃん2で決めます。二度読みを防ぐため、今までの連携からの読み上げは止めます。</p></li>
     <li><h3>わんコメ</h3><p><small>そのまま使えるもの</small>コメント表示のテンプレートや、WordPartyの演出。</p><p><small>替える所</small>読み分けちゃん2でコメントを受け取ります。わんコメ側では配信サイトに「接続」せず、受ける枠の「書き出し」だけをオンにします。</p></li>
     <li><h3>VOICEVOXなどの読み上げソフト</h3><p><small>そのまま使えるもの</small>PCに入っているソフトと、その声。</p><p><small>替える所</small>読み分けちゃん2で使う声を選びます。配信の準備と一緒に起動するソフトも選べます。</p></li>
-    <li><h3>OBS Studio</h3><p><small>そのまま使えるもの</small>今のシーンやソース。マイク検出では音量を受け取るだけです。</p><p><small>替える所</small>字幕や演出を使う時は、必要なシーンに専用のブラウザソースを置きます。</p></li>
-    <li><h3>読み上げは初めて</h3><p><small>先に入れておくもの</small>無料の<a href="https://voicevox.hiroshiba.jp/">VOICEVOX</a>と<a href="https://mugonkun.github.io/irodori-tts-for-yomiwakechan/">irodori-TTS-for-yomiwakechan</a>。読み分けちゃん2より先に入れておくと、初めて起動した時から、その声で読み分けを試せます。</p><p><small>入れなくても</small>Windowsに入っている声だけでも動きます。声は後から増やせます。</p></li>
+    <li><h3>OBS Studio</h3><p><small>そのまま使えるもの</small>今のシーンやソース。マイク検出では音量を受け取るだけです。</p><p><small>替える所</small>字幕や演出を使う時は、読み分けちゃん2が、使うシーンに専用のブラウザソースを置きます。演出は実行した時、字幕は「字幕」のページでシーンにチェックを付けた時です。</p></li>
+    <li><h3>読み上げは初めて</h3><p><small>先に入れておくもの</small>無料の<a href="https://voicevox.hiroshiba.jp/">VOICEVOX</a>と<a href="https://mugonkun.github.io/irodori-tts-for-yomiwakechan/">irodori-TTS-for-yomiwakechan</a>。先にVOICEVOXを入れておくと、初期設定の最後に、見本の3人の読み分けを聞けます（VOICEVOXとWindowsの声で読みます）。irodori-TTS-for-yomiwakechanも準備まで済ませておくと、最初から入っている見本の「初めてのご挨拶」「おみくじ」「ひそひそ」が、irodoriの声になります。<br>irodori-TTS-for-yomiwakechanは、初めて開いた時に準備のダウンロードがあります（<a href="#download">量と時間の目安</a>）。</p><p><small>入れなくても</small>Windowsに入っている声だけでも動きます。声は後から増やせます。</p></li>
   </ul>
   <div class="note">
     <h4>わんコメをお使いの方へ</h4>
@@ -438,13 +438,14 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
         <li>読み分けちゃん2の「機能・連携 ＞ わんコメ連携」をオフにします。</li>
         <li>わんコメ側の配信サイトの「接続」を元に戻します。</li>
         <li>止めていた読み上げの連携を元に戻します。</li>
-        <li>OBSに字幕や演出を置いた場合は、それぞれの設定画面で、置いたシーンのチェックを外します。</li>
+        <li>OBSに字幕や演出を置いた場合は、OBSを起動したまま、「機能・連携 ＞ 字幕」と「OBS演出・切替」で、置いたシーンのチェックを外します。</li>
         <li>読み分けちゃん2を終了します。</li>
       </ol>
       <p>本体はWindowsの「インストールされているアプリ」から削除できます。アンインストール後も、設定とリスナーの登録は残ります。</p>
     </details>
     <details><summary>ほかのソフトの設定も変わりますか？</summary>
       <p>OBS・わんコメ・棒読みちゃんの設定ファイルは書き換えません。</p>
+      <p>字幕や演出を使うと、OBSの使うシーンに専用のブラウザソース（「読み分けちゃん 字幕」「読み分けちゃん 切替演出」）が増えます。</p>
       <p>音声の出力先を「既定」以外にした時は、VOICEROID2・CeVIOの再生デバイスの設定を変更します。</p>
     </details>
   </div>
@@ -455,14 +456,14 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
   <h2>配信の準備は、1押しで。</h2>
   <p class="lead">読み上げソフト、OBS、わんコメ。配信の前に1つずつ起動していたソフトを、ボタン1つでまとめて起動します。</p>
   <ol class="steps">
-    <li><h3>起動するソフトを選んでおく</h3><p>使う読み上げソフトと、OBS Studio・わんコメにチェックを入れます。決めるのは最初の一度だけです。</p></li>
+    <li><h3>起動するソフトを選んでおく</h3><p>初期設定の途中か、「配信準備」の一括起動設定で、使う読み上げソフトと、OBS Studio・わんコメにチェックを入れます。決めるのは最初の一度だけです。</p></li>
     <li><h3>ボタンを1つ押す</h3><p>主画面の［ソフトを一括起動して受信開始］を押すと、選んだソフトを順に起動します。すでに起動しているソフトは、そのままです。</p></li>
     <li><h3>声の準備ができる</h3><p>起動したソフトの声を検出し直します。進み具合は小さな窓で分かります。</p></li>
     <li><h3>コメントの受信が始まる</h3><p>そのままコメントの受信を始めます。あとは、OBSで配信を始めるだけです。</p></li>
   </ol>
   <div class="note" style="margin-top:36px">
     <p>毎回同じ構成で配信する方は、読み分けちゃん2を開いた時に、自動で一括起動する設定もあります。</p>
-    <p>一括起動で、OBSの配信や録画が始まる事はありません。</p>
+    <p>一括起動や受信の操作で、読み分けちゃん2がOBSに配信・録画の開始を指示することはありません。</p>
     <p class="links"><a href="features.html#f-k3">一括起動のくわしい説明</a><a href="streamer.html#firstrun">画面を見ながら設定する</a></p>
   </div>
 </div></section>
@@ -494,7 +495,7 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
         <li><img class="ic" src="assets/icon-yuzu.webp" alt="" width="160" height="160"><span><b>ゆずさん</b><span>メンバー加入</span></span></li>
       </ol></div>
     </div>
-    <figcaption class="cap">タイムラインの使用例です。リスナーとコメントは架空のものです。</figcaption>
+    <figcaption class="cap">並びを「段階絞り込み」にした例です（最初の並びは、優先・すべて・収益）。リスナーとコメントは架空のものです。</figcaption>
   </figure>
 
   <div class="beats">
@@ -533,8 +534,8 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
         <p class="links"><a href="streamer.html#shout">自動リアクションの作り方を見る</a></p>
       </div>
       <figure>
-        <a class="shot" style="aspect-ratio:1030/240" href="assets/02-TabShout.png"><img src="assets/02-TabShout.png" alt="自動リアクションの画面。反応条件「初見」と、読み上げる文の欄" loading="lazy" style="width:124.47%;margin:-20.97% 0 0 -23.3%"></a>
-        <figcaption class="cap">「自動リアクション」の設定例です。ここでは、初見さんを迎える別のセリフを設定しています。</figcaption>
+        <a class="shot" style="aspect-ratio:1026/242" href="screenshots/webinstruct/v243screenshots/entry-shout.png"><img src="screenshots/webinstruct/v243screenshots/entry-shout.png" alt="自動リアクションの画面。反応条件「初見」と、読み上げる文の欄、［試し読み］" width="1280" height="800" loading="lazy" style="width:124.76%;height:auto;margin:-18.32% 0 0 -23.39%"></a>
+        <figcaption class="cap">「自動リアクション」の設定例です。反応条件と、読み上げる文を決めます。</figcaption>
       </figure>
     </article>
   </div>
@@ -549,8 +550,8 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
     <p>演出は17種類。絵・文字・色・速さ・時間を変えられます。演出だけを流すことも、シーンだけを切り替えることもできます。</p>
     <p>パッドはタイムラインに重ねて並べたり、別の窓に出したりできます。</p>
     <p class="small">VOICEROID2・CeVIO・棒読みちゃんの声をパッドで使う時は、読み上げの順番に並ぶ「キュー型」を選んでください。すぐ鳴らす「即時型」では使えません。</p>
-    <p>OBSを使う機能をひとつでも有効にすると、画面右上に配信・録画のスイッチが現れます。長押しで開始・停止できます。</p>
-    <p class="links"><a href="streamer.html#pad-tips">パッドの作り方</a><a href="streamer.html#obs-scene">OBSの演出とシーン切替</a><a href="streamer.html#obs-output">配信・録画のスイッチ</a></p>
+    <p>OBSを使う機能をひとつでも有効にすると、画面右上に配信・録画のスイッチが現れます。配信は1.2秒の長押し、録画は0.2秒ほど押し続けると、開始・停止できます。</p>
+    <p class="links"><a href="streamer.html#pad">パッドの作り方</a><a href="streamer.html#obs-scene">OBSの演出とシーン切替</a><a href="streamer.html#obs-output">配信・録画のスイッチ</a></p>
   </div>
   <div>
     <p style="margin:0 0 12px"><b>好きなパッドを押して、演出を見てみてください。</b></p>
@@ -565,7 +566,7 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
   <h2>ほかにも、こんな使い方</h2>
   <ul class="three">
     <li><h3>コメントに音符を書くと、歌う。</h3>
-      <p>リスナーが書いた音符と歌詞を、VOICEVOXの声で歌います。譜面を書いて歌わせられるのは、配信者が許可した人です。</p>
+      <p>リスナーが書いた音符と歌詞を、VOICEVOXの声で歌います。譜面を書いて歌わせられるのは、配信者が「リスナー設定」に登録した、歌の許可がある人です（登録すると、最初から許可が入っています）。</p>
       <p>「おつかれ」などの言葉に、あらかじめ節を付けておけば、その言葉だけのコメントで誰でも歌わせられます。</p>
       <p class="links"><a href="song.html">歌の書き方を見る</a></p></li>
     <li><h3>話した言葉を、字幕と英訳に。</h3>
@@ -574,6 +575,7 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
       <p class="links"><a href="streamer.html#asr">字幕と英訳の準備</a></p></li>
     <li><h3>リスナーの呼びかけに、AIが返事。</h3>
       <p>決めた呼び名で始まるコメントにAIが答え、その返事を読み上げます。配信者がマイクで呼びかけることもできます。</p>
+      <p>コメントでAIを呼べるのは、許可したリスナーです。最初は誰も許可していないので、「リスナー設定」に登録して許可を入れます。</p>
       <p>PCの中で動くAIと、外部のAIサービスから接続先を選べます。</p>
       <p class="links"><a href="streamer.html#ai">AI連携の使い方と注意</a></p></li>
   </ul>
@@ -587,10 +589,10 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
   <ol class="steps">
     <li><h3>読み分けちゃん2を入れる</h3><p>下の配布ページからインストーラを入手して実行します。管理者権限は要りません。</p></li>
     <li><h3>画面の案内に沿って設定する</h3><p>初めて開くと、5つのステップで声や配信サービス、読み方を設定できます。まず音を聞きたい時は、配信サービスを［あとで設定する］にします。</p></li>
-    <li><h3>3人のコメントを聞いてみる</h3><p>初期設定の最後に［完了して読み分けを聞く］を押します。</p><p>もう一度聞きたい時は、受信を始める前のタイムラインで［読み分けを聞いてみる］を押してください。</p><p><b>すでに配信中の場合は、見本の声も配信に入ります。</b></p></li>
+    <li><h3>3人のコメントを聞いてみる</h3><p>初期設定の最後に［完了して読み分けを聞く］を押します。</p><p>もう一度聞きたい時は、受信を始める前のタイムラインで［読み分けを聞いてみる］を押してください。</p><p>初めて入れたPCには、パッドや自動リアクションの見本も入っています。<a href="streamer.html#samples">見本で試す</a></p><p><b>すでに配信中の場合は、見本の声も配信に入ります。</b></p></li>
     <li><h3>自分の配信につなぐ</h3><p>「配信準備 ＞ コメント受信先」で、コメントを受け取る配信サービスを設定します。</p>
       <ul><li>一緒に起動するソフトを選んだ方は、［ソフトを一括起動して受信開始］。</li><li>起動するソフトを選んでいない方、Windows標準の声だけで試す方は、［受信 開始］。</li></ul>
-      <p>配信を始める前に押しても大丈夫です。どちらのボタンでも、OBSの配信や録画は始まりません。</p></li>
+      <p>配信を始める前に押しても大丈夫です。どちらのボタンでも、読み分けちゃん2がOBSに配信・録画の開始を指示することはありません。</p></li>
   </ol>
   <p class="links"><a href="streamer.html#firstrun">画面を見ながら設定する</a><a href="streamer.html#preregister">よく来る人の声を決める</a></p>
 </div></section>
@@ -600,7 +602,8 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
   <div>
     <h2>読み分けちゃん2を、あなたの配信に。</h2>
     <p class="lead"><b>本体は無料です。</b></p>
-    <p><b>先に、無料の<a href="https://voicevox.hiroshiba.jp/">VOICEVOX</a>と<a href="https://mugonkun.github.io/irodori-tts-for-yomiwakechan/">irodori-TTS-for-yomiwakechan</a>を入れておくのがおすすめです。</b>初めて起動した時から、その声で読み分けを試せます。Windows標準の声だけでも始められます。</p>
+    <p><b>先に、無料の<a href="https://voicevox.hiroshiba.jp/">VOICEVOX</a>と<a href="https://mugonkun.github.io/irodori-tts-for-yomiwakechan/">irodori-TTS-for-yomiwakechan</a>を入れておくのがおすすめです。</b>VOICEVOXがあると、初期設定の最後に見本の読み分けを聞けます。irodori-TTS-for-yomiwakechanは、「人物像」と「演技指示」を文で書いて、声を作れるソフトです。Windows標準の声だけでも始められます。</p>
+    <p>irodori-TTS-for-yomiwakechanは、初めて開いた時に、声のデータなどを準備します。はじめのダウンロードは約5〜6GB・10分ほどです（GPUが無いPCでも使える「CPU（高速）」なら、約1.8GB・数分）。準備が残っていても、読み分けちゃん2の初期設定が同じ窓で待ちます。［待たずに始める］を押すと、先へ進めます。その時に決まった見本の声は、後から自動では替わりません。準備が済んだら、「ステータス」の［ソフト再検出 ↻］を押すと、irodoriの声を選べます。<a href="https://mugonkun.github.io/irodori-tts-for-yomiwakechan/">irodori-TTS-for-yomiwakechanのくわしい説明 ↗</a></p>
     <p><b>許可された方以外は、使用禁止です。</b></p>
     <p>製品の声や外部のAI・翻訳サービスを使う場合は、別に料金がかかることがあります。</p>
     <p>動作ログはPCに保存し、自動で外部へ送りません。<a href="#info">情報の扱いと利用条件を確認する</a></p>
@@ -645,11 +648,11 @@ footer .copy{display:inline-block;width:auto;padding:6px 20px}
     <li><h4>リスナーの登録・設定・履歴</h4><p>お使いのPCに保存します。アンインストール後も残ります。</p></li>
     <li><h4>動作ログ</h4><p>PCに保存します。自動では外部に送りません。</p></li>
     <li><h4>更新の確認</h4><p>起動時に1回、新しい版があるか確認します。「ログ・更新・報告 ＞ バージョン情報」で［起動時に更新を確認する］を外すと止められます。更新そのものは手動です。</p></li>
-    <li><h4>配信の生ログ</h4><p>生ログに対応したコメント取得ツールでは、既定でPCに残します。「配信準備 ＞ コメント受信先」で［生ログを残す］を外すと、次にそのツールを起動した時から残しません。</p></li>
-    <li><h4>不具合の報告</h4><p>内容を確認し、［送信］を押した時に開発者へ送ります。生ログを添えると、リスナーのID・表示名・コメント本文も含まれます。</p></li>
+    <li><h4>配信の生ログ</h4><p>生ログに対応したコメント取得ツールでは、既定でPCに残します。「配信準備 ＞ コメント受信先」で、配信サービスごとの「手動の起動とログ」を開き、［生ログを残す］を外すと、次にそのツールを起動した時から残しません。</p></li>
+    <li><h4>不具合の報告</h4><p>［送信］を押し、確認の窓で［はい］を選んだ時に、開発者へ送ります。生ログを添えると、リスナーのID・表示名・コメント本文も含まれます。</p></li>
     <li><h4>マイクの音声認識</h4><p>声を文字にする処理はPCの中で行います。聞き取りのために音声を外部へ送りません。</p></li>
     <li><h4>英訳</h4><p>既定の翻訳モデルはPCの中で動きます。外部の翻訳サービスを選ぶと、文字にした発話などをそのサービスへ送ります。</p></li>
-    <li><h4>AI連携</h4><p>外部のAIサービスを選ぶと、呼びかけたコメントの本文や配信者の呼びかけ、直近の会話などを接続先へ送ります。</p></li>
+    <li><h4>AI連携</h4><p>外部のAIサービスを選ぶと、呼びかけたコメントの本文や配信者の呼びかけ、直近の会話などを接続先へ送ります。設定によっては、ふつうのコメントや配信者の発話も、会話の流れを伝えるために送ります。</p></li>
   </ul>
   <p style="margin-top:14px">AI連携を使う時は、アプリ内の説明を読み、送信する内容や料金の仕組みを確認してから同意してください。</p>
   <p class="links"><a href="streamer.html#ai-notice">AI連携で送信する内容と料金について</a><a href="streamer.html#bugreport">不具合報告に含まれる情報について</a></p>
