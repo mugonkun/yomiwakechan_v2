@@ -88,7 +88,7 @@
 </figure>
 <ul class="flist">
   <li id="f-k3"><b>［ソフトを一括起動して受信開始］</b><span class="eff">配信前の準備が 1 押しになる。</span>選んでおいた読み上げソフト・わんコメ・OBS Studio を順に起こし（すでに起きている物はそのまま）、声を検出し直して、受信を始めます。進み具合は小窓で見せます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：起動したいアプリ</span><span class="where">場所：タイムライン（選ぶのは 配信準備 ＞ 一括起動設定）</span></span></li>
-  <li id="f-n1"><b>OBS の配信と録画のスイッチ</b><span class="eff">OBS の画面を開かずに、配信と録画を始める・止める。</span>画面の右上のスイッチを押し続けると動きます（配信は 1.2 秒の長押し・録画は少し〔0.2 秒〕）。OBS の状態を映す独立したスイッチです。一括起動や受信の操作で、読み分けちゃん2 が OBS に配信・録画の開始を指示することはありません。読み分けちゃん2 を閉じても、配信は OBS で続きます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：OBS Studio（OBS を使う機能を 1 つでも入れると出ます）</span><span class="where">場所：（一番上の段の右端・どのページでも）</span></span></li>
+  <li id="f-n1"><b>OBS の配信と録画のスイッチ</b><span class="eff">OBS の画面を開かずに、配信と録画を始める・止める。</span>画面の右上のスイッチを押し続けると動きます（配信は 1.2 秒の長押し・録画は少し〔0.2 秒〕）。OBS の状態を映す独立したスイッチです。一括起動や受信の操作で、読み分けちゃん2 が OBS に配信・録画の開始を指示することはありません。読み分けちゃん2 を閉じても、配信は OBS で続きます。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：OBS Studio（「機能・連携 ＞ OBS連携」の✓「主画面の右上に、OBS の配信と録画のスイッチを出す」を入れると出ます）</span><span class="where">場所：（一番上の段の右端・どのページでも）</span></span></li>
   <li id="f-k4"><b>アプリを開いた時の動き</b><span class="eff">アプリを開くだけで配信の準備が整う。</span>「ソフトを一括起動する」と「受信を開始する」の 2 つのチェックで決めます。受信まで進める時は、「コメント受信先」で✓を入れた配信サービスのうち、前に閉じた時に受信していた物だけを始めます。その記録がまだ無い時は、✓を入れた物の全部です。コラボ席は始めません。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span><span class="where">場所：環境設定 ＞ アプリ設定</span></span></li>
   <li id="f-k9"><b>2 重起動の防止</b><span class="eff">設定が古い方で上書きされる事故を防ぐ。</span>うっかり 2 つ目を起動しても、先に動いている窓が前に出るだけです。<span class="meta"><span class="mk mk-g">🟢 最初から働く</span></span></li>
 </ul>
@@ -207,8 +207,8 @@
 <details class="fgroup" id="g-obs">
 <summary>OBS とつなぐ・声の重なりを減らす<span class="count">3 件</span></summary>
 <figure class="group-shot">
-  <a href="screenshots/webinstruct/v243screenshots/obs-link.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v243screenshots/obs-link.png" alt="機能・連携 ＞ OBS連携のページ。接続先とパスワード、［OBS をつなぎ直す］、OBS 発話検出の欄" width="1280" height="972" loading="lazy"></a>
-  <figcaption>機能・連携 ＞ OBS連携のページ（クリックで拡大）</figcaption>
+  <a href="screenshots/webinstruct/v243screenshots/obs-link.png" target="_blank" rel="noopener"><img src="screenshots/webinstruct/v243screenshots/obs-link.png" alt="機能・連携 ＞ OBS連携のページ。接続先とパスワード、［接続を試す］、［OBS をつなぎ直す］、配信と録画のスイッチ、OBS を使う機能の状態、OBS 発話検出の欄" width="1424" height="1021" loading="lazy"></a>
+  <figcaption>機能・連携 ＞ OBS連携のページ（クリックで拡大）。つなぎ方は<a href="streamer.html#obs-connect">手引きの「OBS とつなぐ手順」</a>へ</figcaption>
 </figure>
 <ul class="flist">
   <li id="f-f1"><b>話している間は読み上げを待つ（OBS 発話検出）</b><span class="eff">自分の声と読み上げがかぶらない。</span>OBS のマイクで自分が話している間は、次の読み上げを始めません（いま読んでいる 1 件は読み切る）。<span class="meta"><span class="mk mk-y">🟡 少し設定する</span> <span class="mk mk-need">📦 要る物：OBS Studio（WebSocket）</span><span class="where">場所：機能・連携 ＞ OBS連携</span></span></li>
